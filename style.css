@@ -1,0 +1,89 @@
+/* Algoritma brand styling for the Mintlify site.
+   Source: algoritma-brand-guidelines (Supertype Foundations 0.4.2).
+   Fonts are Foundations' own. Colours come from tokens/algoritma.css:
+   paper #FAF6ED, Midnight #001017, Slate #3E526A, link ink #28568A / #ACC9E3.
+   Gold is not used on this site, because it is the one accent and these
+   pages carry none. Average has one weight, 400: never bold it. */
+
+@font-face {
+  font-family: "Ubuntu Sans";
+  src: url("/fonts/UbuntuSans-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ubuntu Sans";
+  src: url("/fonts/UbuntuSans-Italic-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 100%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ubuntu Sans Mono";
+  src: url("/fonts/UbuntuSansMono-Variable.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Average";
+  src: url("/fonts/Average-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Editorial headings: Average, one weight, sentence case. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.prose :where(h1, h2, h3, h4, h5, h6) {
+  font-family: "Average", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+}
+
+/* Code, prompts and file names: Ubuntu Sans Mono. */
+code,
+pre,
+kbd,
+samp,
+.font-mono {
+  font-family: "Ubuntu Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace !important;
+}
+
+/* Foundations radii: 10px buttons and code blocks, 12px cards. */
+.prose pre,
+[class*="code-block"] {
+  border-radius: 10px;
+}
+.card,
+a.card,
+div.card {
+  border-radius: 12px;
+}
+
+/* Paper-toned table rules and wash, matching --border and --muted. */
+.prose table thead tr {
+  border-bottom-color: #d6cbb3;
+}
+.prose table tbody tr {
+  border-bottom-color: #e6dec9;
+}
+html.dark .prose table thead tr {
+  border-bottom-color: #23384b;
+}
+html.dark .prose table tbody tr {
+  border-bottom-color: #1a2c3a;
+}
+
+::selection {
+  background: #3e526a;
+  color: #f0e8d4;
+}
