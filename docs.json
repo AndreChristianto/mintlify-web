@@ -18,7 +18,8 @@
         "pages": [
           "index",
           "quickstart"
-        ]
+        ],
+        "icon": "house"
       },
       {
         "group": "Day 1: Copilot for Daily Work",
@@ -31,7 +32,8 @@
           "day-1/module-5",
           "day-1/module-6",
           "day-1/final-project"
-        ]
+        ],
+        "icon": "comments"
       },
       {
         "group": "Day 2: AI Agents in Microsoft Copilot",
@@ -43,7 +45,8 @@
           "day-2/module-10",
           "day-2/module-11",
           "day-2/final-project"
-        ]
+        ],
+        "icon": "robot"
       }
     ]
   },

@@ -36,17 +36,31 @@
   font-display: swap;
 }
 
-/* Editorial headings: Average, one weight, sentence case. */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
+/* Editorial headings: Average, one weight, sentence case. Scoped to the page
+   content so the sidebar and navigation keep Ubuntu Sans. */
+#content-area :where(h1, h2, h3, h4, h5, h6),
+#page-title,
 .prose :where(h1, h2, h3, h4, h5, h6) {
   font-family: "Average", Georgia, serif !important;
   font-weight: 400 !important;
   font-synthesis: none;
+}
+
+/* Sidebar group labels: Ubuntu Sans labels at weight 500, in the muted ink. */
+#sidebar-content :where(h5, h4, h3),
+#sidebar :where(h5, h4, h3),
+[id^="sidebar"] :where(h5, h4, h3) {
+  font-family: "Ubuntu Sans", ui-sans-serif, system-ui, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.8125rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #4a535c;
+}
+html.dark #sidebar-content :where(h5, h4, h3),
+html.dark #sidebar :where(h5, h4, h3),
+html.dark [id^="sidebar"] :where(h5, h4, h3) {
+  color: #bfccd8;
 }
 
 /* Code, prompts and file names: Ubuntu Sans Mono. */
