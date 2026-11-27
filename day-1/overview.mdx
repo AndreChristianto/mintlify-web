@@ -1,0 +1,75 @@
+---
+title: "Day 1: overview"
+description: "Background, training objectives, and the practice data and tools for this day."
+---
+
+## Background
+
+Every week, an office team writes announcements, turns meeting notes into minutes, summarizes reports, and reports spending to a manager. Most of that work is reading, writing, and checking, which is the work an AI assistant speeds up.
+
+**Day 1 has one goal. Make Microsoft Copilot part of your daily writing and analysis work.** In Modules 1 to 3 you learn what AI is and how to write a prompt. In Modules 4 and 5 you apply it to emails, email threads, minutes, briefings, policies, survey comments, spreadsheets, and slides. Module 6 sets the rules for safe use, and the Final Project puts everything together. On Day 2 you build an agent.
+
+**The story.** All examples use one fictional company, **PT Cakra Mandiri**, and one team, the General Affairs department (*Bagian Umum*). You work as the administration coordinator. Each month the department holds a coordination meeting, answers requests from other teams, reports operating cost against budget, reviews supplier performance, and announces policy changes.
+
+One habit runs through every module: **state what you need, then check the result against the source before it leaves your desk.**
+
+## Training Objectives
+
+By the end of Day 1, participants are able to:
+
+  - Explain what generative AI does well and where human review matters
+
+  - Describe where Microsoft Copilot works and what each version can read
+
+  - Write structured prompts with **RCTF** (Role, Context, Task, Format) and improve results with follow-ups
+
+  - Draft emails and memos, and turn notes and reports into minutes, briefings, and executive summaries
+
+  - Clean a spreadsheet, compare actual cost with budget, and check every figure against the source
+
+  - Use Copilot to audit data, review a contract, turn a transcript into minutes, read receipts from a photo, and find themes in comments
+
+  - Create a Word briefing and a PowerPoint deck from the same material
+
+  - Turn several sources into a tracker, a briefing, a summary, and emails, and find the conflicts between the sources
+
+  - Decide what goes into a prompt, anonymize the rest, and review an output before sending it
+
+  - Have Copilot draft a team guardrail for using Copilot
+
+## Course Data and Tools
+
+**Data.** The practice files are in the folder Practice Files. The files for the Final Project are in the folder Final Project Files. **All data is fictional.** PT Cakra Mandiri, its people, its suppliers, and its figures do not exist. The one exception is the first log sample in 4.8, which is a masked extract of actual log lines.
+
+| **File** | **Contents** | **Used in** |
+| --- | --- | --- |
+| **M2\_Struk\_Perjalanan\_Nov2026.png** | One photo of six trip receipts. One total does not add up, one receipt is duplicated, and one is outside the trip dates | 2.4 |
+| **M2\_Transaksi\_Okt2026.xlsx** | 152 purchase transactions for October with a sheet of registered vendors. Four kinds of problem are hidden in it | 2.4 |
+| **M2\_Perjanjian\_Pengadaan\_ATK.docx** | Draft supply agreement with PT Nusa Office Supply. Several clauses differ from the offer | 2.4 |
+| **M2\_Transkrip\_Rapat\_Anggaran\_ATK.docx** | Unedited transcript of the 24 November meeting. It holds a reversed decision and tasks without owners | 2.4 |
+| **M4\_Log\_Keamanan\_Windows.xlsx** | Windows security logs in four sheets. Three masked samples (five PowerShell process events, one PowerShell module event, and six rows of failed logons) and one simulated month of 44 rows with two related incidents hidden in it | 4.8 |
+| **M3\_Catatan\_Rapat\_Koordinasi\_4Nov2026.docx** | Informal notes of the 4 November coordination meeting. Four topics, with some owners and dates missing | 2.4, 3.4, 4.2, 5.4 |
+| **M3\_Kebijakan\_Perjalanan\_Dinas\_v2.docx** | Travel policy, version 2, effective 1 December 2026. Receipts are due in 7 days instead of 14 | 3.1, 3.2, 3.4, 4.6, 4.7 |
+| **M4\_Laporan\_Kinerja\_Pemasok\_Q3\_2026.docx** | Supplier report for four suppliers, covering delivery, defects, cost difference, and open issues | 4.2, 4.4 |
+| **M4\_Rangkaian\_Email\_Penawaran\_ATK.docx** | Thread of six emails comparing three stationery vendors, with one price correction in the fifth email | 4.5 |
+| **M5\_Data\_Excel.xlsx** | Three sheets. **Biaya** has budget and actual cost by month and category. **Pengajuan** is a purchase request log with blank and duplicate rows, two date formats, department names in 11 spellings, and numbers stored as text. **Survei** has forty canteen survey comments with a 1 to 5 rating | 1.4, 5.1, 5.2, 5.3 |
+| **M6\_Latihan\_Anonimisasi.docx** | Three short texts with names, an identification number, a salary, and contract values | 6.2 |
+
+**Tools.**
+
+| **Tool** | **Used in** | **Notes** |
+| --- | --- | --- |
+| **Microsoft Copilot Chat at copilot.cloud.microsoft, signed in with your work account** | All modules | The main tool. With a work account, enterprise data protection applies. |
+| **Microsoft Copilot in Word, Excel, and PowerPoint** | Module 5 | Availability depends on the license on your account. Where an app does not show Copilot, follow the instructor demonstration. |
+
+**Conventions.**
+
+► **Do it** marks a step to do yourself.
+
+  - Prompts are in dark boxes, in Bahasa Indonesia.
+
+  - **What to look for** lists the key facts to check. Copilot's wording differs from run to run. Check the facts and the numbers, not the wording.
+
+  - Numbers in this book use English separators (Rp 119,645,000). Copilot answers in Indonesian format (Rp 119.645.000) when you write in Indonesian.
+
+  - Menu names change with updates. If a button has a different name on your screen, look for the closest one.

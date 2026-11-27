@@ -1,0 +1,190 @@
+---
+title: "Module 10: Building an Agent in Agent Builder"
+description: "Open Agent Builder and choose a starting point. Set up the Configure tab. Add a public website as knowledge within the limits. Test on the Try it tab. Create and share an agent with the right role. Build two agents from Day 1 jobs."
+---
+
+<Info>
+
+**Learning objectives.** Open Agent Builder and choose a starting point. Set up the Configure tab. Add a public website as knowledge within the limits. Test on the Try it tab. Create and share an agent with the right role. Build two agents from Day 1 jobs.
+
+</Info>
+
+## 10.1 Open Agent Builder
+
+► Open Microsoft Copilot and select **New agent**. Choose one of three starting points.
+
+| **Starting point** | **What it does** |
+| --- | --- |
+| **Describe** | You explain the agent in the builder chat. Agent Builder generates the name, description, instructions, knowledge, and starter prompts |
+| **Skip to configure** | Opens the Configure tab |
+| **Start with a template** | Begins from a prepared description, instructions, and prompts |
+
+## 10.2 The Configure Tab
+
+| **Field** | **What to enter** | **Limit** |
+| --- | --- | --- |
+| **Name** | A descriptive and unique name | 30 characters |
+| **Icon** | Generate, browse, or upload a PNG image | 1 MB, 192 by 192 pixels |
+| **Model** | The default response mode, set to Auto, Quick response, or Think deeper | Users can override it |
+| **Description** | A short and precise statement of the job. It helps Copilot decide when to use the agent, and it appears to users | 1,000 characters |
+| **Instructions** | The text from Module 9 | 8,000 characters |
+| **Knowledge** | Websites, files, and other sources | Limits vary by source |
+| **Starter prompts** | Examples that show users what to ask. They appear as suggested prompts on the Try it tab | No minimum |
+
+## 10.3 Knowledge from a Public Website
+
+| **Setting** | **What it does** |
+| --- | --- |
+| **Search all websites** | Under Knowledge, this toggle lets the agent use web data |
+| **Enter URL** | Type a specific public website and press Enter to add it |
+| **Limits** | An agent takes up to four web addresses. Each address has at most two levels, so https://example.org/a/b is valid and https://example.org/a/b/c is not. An address cannot contain query parameters |
+| **Only use specified sources** | The agent prioritizes the sources you name. It does not block the model's general knowledge |
+
+## 10.4 Test on the Try it Tab
+
+The Try it tab starts working once the agent has a name, a description, and instructions. It follows the instructions the way the finished agent does.
+
+1.  Select a starter prompt or type a first prompt.
+
+2.  Read the response against the instructions.
+
+3.  Select **New chat** to start again and see the starter prompts.
+
+The Try it tab does not support sharing prompts, giving feedback, or mentioning other agents. Those work after you create the agent.
+
+## 10.5 Create and Share
+
+1.  Select **Create**. The agent is private to you.
+
+2.  Select **Share**.
+
+3.  Enter a name, a group, or an email address.
+
+4.  Set the role. **Can edit** makes the person an owner with full rights. **Can chat** lets the person use the agent only. A group can only be given **Can chat**.
+
+5.  Select **Add**. Copy the chat link and send it to the person.
+
+The **Org-wide sharing for chat access** toggle opens the agent to everyone in the tenant. An administrator controls who can share an agent with the whole organization. Publishing to the organization catalog is a separate path and needs administrator approval.
+
+## 10.6 Build 1, Meeting Minutes Agent
+
+This is the transcript job from Coursebook 1, section 2.4, Job 4, as an agent. The prompt you wrote there becomes instructions that run every time.
+
+► Select **New agent**, choose **Skip to configure**, and enter the name **Penyusun Notulen Bagian Umum**.
+
+► Enter the description: **Menyusun keputusan, tindak lanjut, dan pesan tindak lanjut dari transkrip rapat yang ditempel pengguna.**
+
+► Paste the instructions below into **Instructions**. Use the version you drafted in 9.5 if it matches.
+
+```text
+# Tujuan
+
+Menyusun hasil rapat dari transkrip atau catatan rapat yang ditempel pengguna.
+
+# Aturan
+- Gunakan hanya isi teks yang ditempel. Jangan mengarang nama, tanggal, angka, atau keputusan.
+- Jika keputusan atau tanggal berubah di tengah rapat, pakai versi terakhir dan tulis perubahannya.
+- Abaikan obrolan di luar topik rapat.
+- Tulis "tidak ada penanggung jawab" jika penanggung jawab tidak disebut. Tulis [belum ada] jika tenggat tidak disebut.
+- Tandai tugas yang diberikan kepada orang yang tidak hadir.
+- Jika pengguna belum menempelkan teks rapat, minta teks itu. Ajukan satu pertanyaan sekali.
+- Jika permintaan bukan tentang hasil rapat, katakan itu dalam satu kalimat dan berhenti.
+
+# Format keluaran
+
+Empat bagian dengan judul: Keputusan, Tindak lanjut, Perlu perhatian, Pesan tindak lanjut.
+
+Keputusan berupa daftar bernomor.
+
+Tindak lanjut berupa tabel dengan kolom Tindakan | Penanggung jawab | Tenggat | Catatan.
+
+Perlu perhatian memuat tugas untuk orang yang tidak hadir dan tindakan tanpa pemilik.
+
+Pesan tindak lanjut maksimal 40 kata untuk setiap penanggung jawab.
+
+# Contoh
+
+Keputusan
+1. [Keputusan akhir].
+
+Tindak lanjut
+
+Tindakan | Penanggung jawab | Tenggat | Catatan
+
+[Tindakan] | [Nama] | [Tanggal] | -
+
+Perlu perhatian
+- [Nama] ditugaskan, tetapi tidak hadir.
+
+Pesan tindak lanjut
+
+[Nama]: [Tindakan dan tenggat dalam satu kalimat].
+
+# Pemeriksaan akhir
+
+Sebelum menjawab, periksa bahwa setiap tindakan, nama, dan tanggal ada di teks yang ditempel.
+```
+
+► Add two starter prompts: **Susun hasil rapat ini.** and **Susun hasil rapat ini, hanya yang soal anggaran.**
+
+► Open M2\_Transkrip\_Rapat\_Anggaran\_ATK.docx, copy all the text, and paste it on the **Try it** tab under: **"Susun hasil rapat ini."** Select **Create** when the result is right.
+
+<Check>
+
+**What to look for.**
+
+  - **Keputusan.** PT Nusa is approved. The printer budget is **Rp 28 juta**, changed from Rp 40 juta. The announcement date is **1 December**. The lunch order is left out.
+
+  - **Tindak lanjut.** Agus, Eko, Dewi, and Siti each have an action with a date. The contract check and the print count per floor show "tidak ada penanggung jawab".
+
+  - **Perlu perhatian.** Rina is assigned the November report but was absent.
+
+</Check>
+
+## 10.7 Build 2, Log Explainer
+
+This is the log job from Coursebook 1, section 4.8, as an agent. It explains one log entry at a time and names the Microsoft page behind each code.
+
+► Select **New agent**, choose **Skip to configure**, and enter the name **Penjelas Log Keamanan**.
+
+► Enter the description: **Menjelaskan satu baris log keamanan Windows dalam bahasa sederhana dan menyebut halaman sumber untuk setiap kode.**
+
+► Under **Knowledge**, select **Enter URL** and add https://learn.microsoft.com/windows/security. Turn on **Only use specified sources**, then paste the instructions below into **Instructions**.
+
+```text
+# Tujuan
+
+Menjelaskan baris log keamanan Windows yang ditempel pengguna dalam bahasa sederhana, tanpa menyatakan ada serangan.
+
+# Aturan
+- Gunakan hanya teks log yang ditempel. Jangan mengarang nama akun, host, alamat, atau jam.
+- Jelaskan kode peristiwa dan kode kegagalan dari situs yang dipasang, dan sebut halaman sumbernya. Jika kodenya tidak ada di situs, tulis "tidak ada di situs".
+- Jangan menyatakan serangan atau kesalahan seseorang. Tulis "perlu ditinjau" atau "tampak rutin", dengan alasan dari teks.
+- Tulis apa yang tidak bisa disimpulkan dari log.
+- Jika pengguna belum menempelkan log, minta log itu. Ajukan satu pertanyaan sekali.
+- Jika permintaan bukan penjelasan log, katakan itu dalam satu kalimat dan berhenti.
+
+# Format keluaran
+
+Tiga bagian dengan judul: Apa yang terjadi, Penilaian, Yang perlu dipastikan.
+
+Maksimal 150 kata.
+
+# Pemeriksaan akhir
+
+Sebelum menjawab, periksa bahwa semua nama, alamat, dan jam ada di log yang ditempel.
+```
+
+► Open M4\_Log\_Keamanan\_Windows.xlsx, go to the sheet **Multiple Login Failures**, copy the **Raw Log** cell of the first row, and paste it on the **Try it** tab under: **"Jelaskan log ini."**
+
+<Check>
+
+**What to look for.**
+
+  - The explanation names account **xas**, logon type **3**, **NTLM**, and the status codes 0xC000006D and 0xC0000064. It does not say "serangan".
+
+  - The Yang perlu dipastikan part lists what the log cannot show, such as who owns the account.
+
+  - Agent Builder cannot block the model's general knowledge. Open the page the agent names for each code and check it.
+
+</Check>

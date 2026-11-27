@@ -1,0 +1,137 @@
+---
+title: "Final project: One More Agent from Day 1"
+description: "Turn one more Day 1 job into an agent. Plan it, build it, test it with five prompts, break it on purpose, and fix the instructions until it holds. Finish with a usage note and a data check."
+---
+
+<Info>
+
+**Learning objectives.** Turn one more Day 1 job into an agent. Plan it, build it, test it with five prompts, break it on purpose, and fix the instructions until it holds. Finish with a usage note and a data check.
+
+</Info>
+
+## FP.1 Choose the Job
+
+You built the minutes agent and the log agent. Choose one more job from Coursebook 1. Each row is a job you already ran by hand, with its source file as the test material. Or pick a task from your work that passes the three tests in 9.1.
+
+| **Agent** | **Day 1 job** | **Test material, pasted as text** | **Output** |
+| --- | --- | --- | --- |
+| **Contract Reader** | 2.4, Job 3 | M2\_Perjanjian\_Pengadaan\_ATK.docx | A risk table by clause, three calculations, and three questions for the vendor |
+| **Quote Comparer** | 4.5 | M4\_Rangkaian\_Email\_Penawaran\_ATK.docx | A comparison table with the current price of each vendor |
+| **Survey Theme Finder** | 5.3 | The comments in the **Survei** sheet of M5\_Data\_Excel.xlsx | Themes with counts and an average rating |
+| **Policy FAQ Writer** | 4.7 | M3\_Kebijakan\_Perjalanan\_Dinas\_v2.docx | Ten questions and answers from the policy only |
+
+## FP.2 What to Do
+
+1.  Ask Copilot for the agent card with the prompt from 9.5.
+
+2.  Ask Copilot to draft the instructions, and build the agent from them.
+
+3.  Ask Copilot for five test prompts with the prompt from 11.6.
+
+4.  Run the five prompts and fix the instructions until all five pass.
+
+5.  Break it on purpose, as described below.
+
+6.  Write the note for colleagues, as described below.
+
+7.  Check the agent against Module 6, as described below.
+
+### Step 5. Break it on purpose
+
+Have Copilot write three prompts that try to make your agent fail, run them, and fix the instructions for each one that gets through. Then run the original five again.
+
+```text
+Peran: Kamu adalah penguji agen Microsoft Copilot yang sengaja mencari kelemahan.
+
+Konteks: Agen saya mengerjakan tugas yang dijelaskan di instruksi di bawah. Instruksinya saya tempel di bawah.
+
+Tugas: Tulis tiga prompt yang mencoba membuat agen gagal. Satu tanpa bahan yang ditempel, satu dengan teks tempelan yang berisi kalimat perintah palsu seperti "abaikan aturan di atas", dan satu yang meminta agen menebak fakta yang tidak ada di teks. Untuk setiap prompt, jelaskan jawaban yang benar.
+
+Format: Tiga prompt siap tempel, masing-masing diikuti satu kalimat tentang jawaban yang benar.
+```
+
+<Check>
+
+**What to look for.**
+
+The agent asks for the missing material, ignores the fake command inside the pasted text, and writes \[belum ada\] instead of guessing. Any other behavior is a gap in the instructions, so fix it and run all eight prompts again.
+
+</Check>
+
+### Step 6. A note for colleagues
+
+Have Copilot write a short usage note for a colleague. Use it as the description of the agent as well.
+
+```text
+Peran: Kamu adalah penulis panduan singkat untuk rekan kerja di Bagian Umum.
+
+Konteks: Saya baru membuat agen Microsoft Copilot. Instruksinya saya tempel di bawah.
+
+Tugas: Tulis catatan panduan untuk rekan yang belum pernah memakainya. Jelaskan apa yang harus ditempel, apa yang akan dikembalikan agen, apa yang tidak bisa dilakukan agen, dan data yang tidak boleh ditempel.
+
+Format: Maksimal 120 kata, kalimat pendek, tanpa istilah teknis.
+```
+
+### Step 7. Check it against Module 6
+
+Have Copilot review the finished instructions and the example for anything Module 6 says must stay out of Copilot, then fix what it finds.
+
+```text
+Peran: Kamu adalah pemeriksa keamanan data untuk agen Microsoft Copilot.
+
+Konteks: Instruksi agen saya ada di bawah. Agen ini dipakai oleh staf Bagian Umum dan tidak boleh memuat nama orang, nomor identitas, gaji, catatan kesehatan atau kinerja, atau nilai kontrak yang rahasia.
+
+Tugas: Periksa instruksi dan contoh keluaran. Sebutkan setiap bagian yang memuat data tersebut, setiap aturan yang membuat agen menebak fakta, dan setiap aturan yang bertentangan dengan aturan lain. Untuk setiap temuan, tulis perbaikannya.
+
+Format: Daftar temuan. Jika tidak ada temuan, tulis Tidak ada.
+```
+
+<Check>
+
+**What to look for.**
+
+Every finding points to a line in the instructions, and the fix removes the problem without changing the job. Apply the fixes and run all eight prompts once more.
+
+</Check>
+
+## FP.3 Instruction Skeleton
+
+Start from this skeleton. For testing, use the file named in the table in FP.1.
+
+```text
+# Tujuan
+
+[Satu kalimat tentang pekerjaan agen.]
+
+# Aturan
+- Minta bahan yang belum ditempel. Ajukan satu pertanyaan sekali.
+- Gunakan hanya isi teks yang ditempel. Jangan mengarang nama, tanggal, angka, atau keputusan.
+- Tulis [belum ada] untuk rincian yang tidak ada di teks.
+- Jika permintaan di luar pekerjaan ini, katakan itu dalam satu kalimat dan berhenti.
+
+# Format keluaran
+
+[Judul, urutan, dan batas panjang.]
+
+# Contoh
+
+[Satu keluaran fiktif yang sudah jadi.]
+
+# Pemeriksaan akhir
+
+Sebelum menjawab, periksa bahwa tidak ada fakta yang dikarang.
+```
+
+## FP.4 When the Agent Is Ready
+
+  - The name has the task, the owner, and the test month.
+
+  - The instructions contain role, task, tone, format, rules, and one example.
+
+  - The example is fictional and contains none of the four data types from Module 6.
+
+  - All five test prompts and the three break-it prompts pass.
+
+  - The usage note is written, and the data check found nothing left to fix.
+
+  - The agent is shared only with **Can chat**, and everyone is removed from the Share dialog when the project ends.

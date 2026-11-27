@@ -1,0 +1,256 @@
+---
+title: "Module 5: Copilot Across Microsoft 365"
+description: "Clean a spreadsheet by stated rules and compare actual cost with budget in Excel. Find themes in free-text comments. Draft and rewrite in Word. Build a deck in PowerPoint. Check each formula and figure Copilot produces."
+---
+
+<Info>
+
+**Learning objectives.** Clean a spreadsheet by stated rules and compare actual cost with budget in Excel. Find themes in free-text comments. Draft and rewrite in Word. Build a deck in PowerPoint. Check each formula and figure Copilot produces.
+
+</Info>
+
+Availability depends on the license assigned to your account. Where an app does not show Copilot, follow the instructor demonstration.
+
+## 5.1 Copilot in Excel, Cleaning by Stated Rules
+
+Copilot in Excel analyzes data, generates insights, creates formulas and visuals, and builds or changes workbooks through chat. Format your data as one table with a header row (Insert, Table). Data typed by people is seldom ready to analyze. Copilot cleans it with the rules **you** state, and logs every change. Without rules it decides for you, and two runs give two answers.
+
+| **Problem** | **Example** | **Rule** |
+| --- | --- | --- |
+| **Blank rows and exact duplicates** | A request typed twice | Delete. Keep the first. |
+| **Mixed date formats** | 06/10/2026, 6 Okt 2026 | One format (DD/MM/YYYY) |
+| **Name variants** | Keu, HR, IT, UMUM, Procurement | Map to Umum, Keuangan, SDM, Pengadaan, or TI |
+| **Numbers stored as text** | 1.250.000 | Convert to numbers |
+| **Suspicious values** | A chair at Rp 14,500,000, ten times the normal price | **Flag it, do not fix it.** Keep it out of totals. |
+| **Missing values** | An empty status cell | Do not fill in |
+
+### Lazy prompt
+
+► Open M5\_Data\_Excel.xlsx, go to the sheet **Pengajuan**, select **Copilot** on the Home tab, and send: **"Rapikan data ini."**
+
+### Worked example
+
+► In the same workbook, send:
+
+```text
+Peran: Kamu adalah analis data di tim administrasi.
+
+Konteks: Sheet Pengajuan berisi pengajuan pembelian Oktober 2026 yang diketik manual oleh lima bagian.
+
+Tugas: Rapikan data dengan aturan di bawah. Jangan ubah sheet Pengajuan. Taruh hasilnya di sheet baru bernama Bersih dan catat setiap perubahan di sheet Catatan Perubahan.
+
+Format:
+1. Hapus baris kosong dan baris yang sama persis. Simpan yang pertama.
+2. Seragamkan tanggal ke DD/MM/YYYY.
+3. Seragamkan nama bagian menjadi Umum, Keuangan, SDM, Pengadaan, atau TI.
+4. Ubah kolom Jml dan Harga satuan menjadi angka.
+5. Tandai nilai yang janggal dengan warna kuning. Jangan ubah nilainya.
+6. Jangan isi sel yang kosong.
+```
+
+<Check>
+
+**What to look for.**
+
+  - **39** data rows become **34**: 3 blank rows and 2 duplicate rows are gone.
+
+  - Department names go from **11 spellings** to 5.
+
+  - One flagged row: **Kursi kerja, 12/10/2026, Rp 14,500,000 each** for 2 chairs, ten times the normal Rp 1,450,000. Its value stays unchanged.
+
+  - Two empty status cells stay empty. The change log lists each step.
+
+</Check>
+
+► In the same workbook, send:
+
+```text
+Tambahkan kolom Total di sheet Bersih dengan rumus Jml × Harga satuan. Hitung total per bagian dan total keseluruhan di sheet Ringkasan. Jangan sertakan baris yang diberi warna kuning.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Grand total **Rp 119,645,000** without the flagged row. With it the total is Rp 148,645,000.
+
+  - Check three rows against the source and read the formula in the Total column.
+
+</Check>
+
+## 5.2 Copilot in Excel, Compare Actual with Budget
+
+### Lazy prompt
+
+► In the same workbook, go to the sheet **Biaya**, select **Copilot**, and send: **"Analisis tabel ini."**
+
+### Worked example
+
+► In the same workbook, send:
+
+```text
+Peran: Kamu adalah analis keuangan di bagian umum.
+
+Konteks: Tabel BiayaOperasional berisi anggaran dan realisasi bulanan, dalam Rp juta, untuk ATK, Perjalanan Dinas, dan Konsumsi pada Januari sampai Oktober 2026.
+
+Tugas: Ringkas tren utama. Sorot setiap baris yang realisasinya melebihi anggaran lebih dari 10 persen. Tambahkan diagram kolom realisasi terhadap anggaran per bulan.
+
+Format: Tiga temuan, satu kalimat masing-masing, lalu diagram.
+```
+
+<Check>
+
+**What to look for.**
+
+  - The table has 30 rows. **11** exceed budget by more than 10%.
+
+  - ATK exceeds the budget in 5 months. They are May, July, August, September, and October.
+
+  - The largest overrun is **October ATK: 26 against 18, +44.4%**.
+
+</Check>
+
+► Select **Edit with Copilot** and send:
+
+```text
+Buat sheet Ringkasan dengan total anggaran, total realisasi, selisih, dan persentase selisih untuk setiap kategori. Tambahkan satu baris total.
+```
+
+| **Category** | **Budget** | **Actual** | **Difference** |
+| --- | --- | --- | --- |
+| **ATK** | 180 | 204 | \+13.3% |
+| **Perjalanan Dinas** | 420 | 463 | \+10.2% |
+| **Konsumsi** | 250 | 259 | \+3.6% |
+| **Total** | 850 | 926 | \+8.9% |
+
+Amounts are in Rp million. The table above is the key. Compare each cell of the Ringkasan sheet with it and read each formula Copilot wrote.
+
+## 5.3 Copilot in Excel, Find the Themes in Comments
+
+Free-text comments are the data nobody reads past the first page. Copilot reads all of them, groups them into themes, and counts. Counting by hand is slow. Counting by AI is fast, but the grouping is a judgment, and you decide whether it fits.
+
+### Lazy prompt
+
+► In the same workbook, go to the sheet **Survei**, select **Copilot**, and send: **"Analisis komentar ini."**
+
+### Worked example
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah analis kepuasan pegawai di bagian umum.
+
+Konteks: Tabel Survei berisi 40 komentar survei kantin Oktober 2026 dengan rating 1 sampai 5.
+
+Tugas: Kelompokkan komentar ke dalam tema. Buat maksimal lima tema dengan nama yang jelas. Setiap komentar masuk ke satu tema. Tambahkan kolom Tema di tabel Survei. Di sheet baru bernama Ringkasan Tema, hitung jumlah komentar dan rating rata-rata per tema, dan beri satu kutipan komentar asli per tema.
+
+Format: Tabel Tema | Jumlah | Rating rata-rata | Kutipan. Jangan mengubah teks komentar.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Five themes cover all **40** comments. The overall average rating is **2.85**.
+
+  - Waiting in line is the largest theme, about **11** comments with an average near **2.4**. Menu variety follows with about 9.
+
+  - Cleanliness is the smallest group, about **5** comments, but has the lowest average, near **1.6**. Praise has about 8 comments near **4.6**.
+
+  - Counts can differ by one or two where a comment fits two themes. Search for each quote with Ctrl+F. A quote that is not in the file is invented.
+
+</Check>
+
+► In the same chat, send:
+
+```text
+Buat diagram batang jumlah komentar per tema di sheet Ringkasan Tema. Lalu tulis tiga tindakan yang bisa diambil bagian umum, satu kalimat untuk setiap tindakan, dan sebut tema yang mendasarinya.
+```
+
+<Check>
+
+**What to look for.**
+
+  - The bars match the numbers in the table.
+
+  - Each action points to a theme in the table. The actions are suggestions.
+
+  - Decide which theme to act on first. The count says waiting in line. The rating says cleanliness. That is a judgment for you, not for Copilot.
+
+</Check>
+
+## 5.4 Copilot in Word, Briefing and Rewrite
+
+Copilot in Word drafts from a short brief, rewrites a selected paragraph, summarizes a document, and drafts new documents by referencing other documents.
+
+### Lazy prompt
+
+► Open a blank document, select the Copilot icon, and send: **"Tulis briefing dari catatan rapat."**
+
+### Worked example
+
+► In the same document, select the Copilot icon, reference M3\_Catatan\_Rapat\_Koordinasi\_4Nov2026.docx as the source, and send:
+
+```text
+Peran: Kamu adalah staf administrasi yang menyiapkan bahan untuk Manajer Umum.
+
+Konteks: Sumbernya catatan rapat koordinasi 4 November 2026. Briefing akan dibaca sebelum rapat 2 Desember.
+
+Tugas: Susun briefing satu halaman. Gunakan hanya isi catatan.
+
+Format: Tiga judul: Latar Belakang, Temuan, Langkah Berikutnya. Setiap bagian kurang dari 80 kata. Langkah Berikutnya memuat penanggung jawab dan tenggat sesuai catatan.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Three headings, each under 80 words.
+
+  - Next steps name Agus, Dewi, and Siti with the dates in the notes, and no date the notes do not give.
+
+</Check>
+
+► Select the **Temuan** paragraph, choose **Rewrite**, and type: **"Tulis ulang untuk staf, lebih pendek dan tanpa istilah teknis."**
+
+<Check>
+
+**What to look for.**
+
+The rewritten paragraph is shorter and keeps every fact. Compare it with the original and keep the better version.
+
+</Check>
+
+## 5.5 Copilot in PowerPoint, Deck from a Document
+
+Copilot in PowerPoint creates a presentation from a prompt or a Word file, and it references up to five files for one presentation. When you start from an existing presentation, Copilot creates the new presentation in a new file and leaves the original unchanged. It also summarizes presentations and edits them.
+
+### Lazy prompt
+
+► Open a blank presentation, select **Copilot**, and send: **"Buat presentasi dari dokumen ini."**
+
+### Worked example
+
+► In a blank presentation, select **Copilot**, add your Word briefing as the source, and send:
+
+```text
+Peran: Kamu adalah staf administrasi yang menyiapkan presentasi untuk rapat koordinasi.
+
+Konteks: Sumbernya briefing satu halaman dari rapat 4 November.
+
+Tugas: Buat presentasi lima slide. Gunakan hanya isi briefing.
+
+Format: Slide 1 judul. Slide 2 Latar Belakang. Slide 3 Temuan. Slide 4 Langkah Berikutnya. Slide 5 Keputusan yang Dibutuhkan. Maksimal empat poin per slide.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Five slides in the order given, with at most four points each.
+
+  - Owners and dates match the Word briefing.
+
+</Check>
+
+► Select slide 3 and send: **"Ubah poin menjadi kalimat pendek dan tambahkan catatan pembicara."**

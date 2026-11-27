@@ -1,0 +1,110 @@
+---
+title: "Module 7: Agents and the Agent Store"
+description: "Explain the difference between a chat and an agent. Name the three kinds of agent. List where an agent gets knowledge. Open the Agent Store and read an agent's details. Recognize a Frontier agent."
+---
+
+<Info>
+
+**Learning objectives.** Explain the difference between a chat and an agent. Name the three kinds of agent. List where an agent gets knowledge. Open the Agent Store and read an agent's details. Recognize a Frontier agent.
+
+</Info>
+
+## 7.1 Chat and Agent
+
+A chat answers one question. An agent holds the instructions, knowledge, and actions for one job.
+
+| **Part** | **What it holds** |
+| --- | --- |
+| **Instructions** | What the agent does, how it writes, and what it refuses |
+| **Knowledge** | What the agent reads, such as public websites and the files that tenant settings allow |
+| **Actions** | What the agent does in other systems. Agent Builder does not author actions that connect to external systems |
+
+Agents built in Agent Builder wait for a person to ask. They do not start a task without a request.
+
+### Lazy prompt
+
+► Start a new chat in Microsoft Copilot and send: **"Apa itu agen?"**
+
+### Worked example
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah pelatih yang menjelaskan teknologi untuk staf administrasi.
+
+Konteks: Saya menyusun notulen dari transkrip rapat beberapa kali sebulan. Setiap kali saya mengetik instruksi yang sama ke Copilot Chat.
+
+Tugas: Jelaskan perbedaan antara chat biasa dan agen, memakai contoh notulen rapat.
+
+Format: Tabel dengan kolom Aspek | Chat biasa | Agen. Tiga baris: instruksi, pengetahuan, siapa yang memulai pekerjaan.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Three rows. The agent row shows instructions saved once, knowledge attached, and a person who still starts the work.
+
+  - If the answer says an agent works by itself, send: "Agen di Agent Builder hanya menjawab saat diminta."
+
+</Check>
+
+## 7.2 Three Kinds of Agent
+
+| **Kind** | **Built by** | **What to know** |
+| --- | --- | --- |
+| **Prebuilt agent** | Microsoft, your organization, or a partner | Found in the Agent Store |
+| **Declarative agent** | A person, in Agent Builder, from instructions, knowledge, and actions | Uses Copilot's orchestrator and models, runs inside Microsoft 365, and inherits its security, compliance, and responsible AI standards |
+| **Custom engine agent** | A developer, with Microsoft Copilot Studio or code | Brings a separate orchestrator and separate models, and starts actions without a person asking |
+
+This course builds declarative agents.
+
+## 7.3 Where an Agent Gets Its Knowledge
+
+An agent in Agent Builder reads the instructions written for it plus the knowledge sources added to it. Tenant settings decide which sources are available. This course uses the instructions and public websites.
+
+| **Source** | **Notes** |
+| --- | --- |
+| **Public websites** | Used in Module 10 |
+| **SharePoint and OneDrive** | Files, folders, and sites |
+| **Teams** | Chats and meetings |
+| **Outlook** | Email |
+| **Uploaded files** | Files from your device |
+| **Microsoft 365 Copilot connectors** | Only those the administrator enabled |
+
+## 7.4 Opening the Agent Store
+
+The Agent Store appears as the **Plugins** page in the current Microsoft Copilot app.
+
+► Open Microsoft Copilot and select **Plugins** in the left pane, then select the **Chat** tab.
+
+| **Section** | **What it holds** |
+| --- | --- |
+| **Added** | Agents you installed, and agents Microsoft or your administrator installed for you |
+| **Built by Microsoft** | Agents Microsoft maintains |
+| **Built by your org** | Agents from makers in your organization, after administrator approval |
+| **Featured and More plugins** | The rest |
+
+1.  Type a name in the **Search for a plugin** box.
+
+2.  Select an agent to open its details pane. Read what the agent includes, where it works, its pricing, its skills, its permissions, and its reviews.
+
+3.  Select **Add** to install it. Select **Open** if you added it already. Select **Request approval** if the administrator must approve it first.
+
+## 7.5 Who Built the Agent, and Frontier Agents
+
+Agents come from Microsoft, from your organization, and from external publishers. The administrator decides which types appear and which agents members can install, so members only reach the agents the administrator allows.
+
+**Frontier** agents are early-access features and show **(Frontier)** in the name. A tenant must enroll users in the Frontier program before they see these agents. Frontier agents published on or after March 29, 2026 are available only to enrolled users. The administrator can turn off any Frontier agent, and that setting overrides enrollment.
+
+The details pane tells you who built an agent, what it reads, and what it can do. Read it before you use an agent. If you cannot tell what an agent reads, do not give it your work.
+
+► Open the Agent Store and open the details pane of **Writing Coach**. You use it in Module 8.
+
+<Check>
+
+**What to look for.**
+
+The pane names Microsoft as the maker and lists what the agent includes, its skills, its permissions, and its reviews.
+
+</Check>

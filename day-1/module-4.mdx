@@ -1,0 +1,496 @@
+---
+title: "Module 4: Copilot for Everyday Work"
+description: "Draft an email and a memo from stated facts. Turn a report into a briefing and meeting notes into minutes. Compare options without letting Copilot choose. Verify a figure against its source. Write an executive summary. Read an email thread and build a comparison from it. Write one message for three readers. Turn a policy into an FAQ and a quiz. Read raw security logs, turn them into an incident note, and find incidents hidden in a month of logs."
+---
+
+<Info>
+
+**Learning objectives.** Draft an email and a memo from stated facts. Turn a report into a briefing and meeting notes into minutes. Compare options without letting Copilot choose. Verify a figure against its source. Write an executive summary. Read an email thread and build a comparison from it. Write one message for three readers. Turn a policy into an FAQ and a quiz. Read raw security logs, turn them into an incident note, and find incidents hidden in a month of logs.
+
+</Info>
+
+## 4.1 Drafting Emails and Memos
+
+Copilot drafts emails, memos, and internal updates. Give it the facts and the reader. It does not know a date, a name, or a figure you did not give it, so check each one before sending.
+
+### Lazy prompt
+
+► Start a new chat and send: **"Tulis email tentang perubahan jadwal laporan."**
+
+### Worked example
+
+► Start a new chat and send:
+
+```text
+Peran: Kamu adalah koordinator administrasi di PT Cakra Mandiri.
+
+Konteks: Mulai Desember 2026, batas pengiriman laporan bulanan dimajukan dari Jumat ke Kamis. Penerimanya adalah manajer seluruh bagian.
+
+Tugas: Tulis email pemberitahuan dan minta setiap manajer membalas untuk konfirmasi.
+
+Format: Subjek yang jelas, kurang dari 120 kata, nada formal dan ramah.
+```
+
+<Check>
+
+**What to look for.**
+
+  - The subject names the change and **Kamis**. The body names **Desember** and asks for a reply.
+
+  - Under 120 words. No exact date that you did not provide.
+
+</Check>
+
+► In the same chat, send the memo prompt:
+
+```text
+Peran: Kamu adalah staf administrasi.
+
+Konteks: Saya meminta persetujuan Manajer Umum untuk memindahkan rapat koordinasi bulanan ke hari Selasa pertama setiap bulan. Alasan: hari Jumat sering bentrok dengan jadwal kunjungan pemasok.
+
+Tugas: Tulis memo satu halaman.
+
+Format: Tiga judul: Latar Belakang, Permohonan, Dampak. Jika informasi untuk satu bagian belum saya berikan, tulis [diisi pengirim] dan jangan mengarang.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Three headings in the order given.
+
+  - The **Dampak** section reads **\[diisi pengirim\]**. If Copilot wrote an impact, it invented it. Ask it to remove the impact.
+
+</Check>
+
+## 4.2 Summarizing Reports and Meeting Notes
+
+Copilot condenses long reports and notes. Ask for a structure, and tell Copilot to stay inside the source.
+
+### Lazy prompt
+
+► Start a new chat, attach M4\_Laporan\_Kinerja\_Pemasok\_Q3\_2026.docx, and send: **"Rangkum laporan ini."**
+
+### Worked example
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah analis pengadaan.
+
+Konteks: File terlampir adalah laporan kinerja pemasok kuartal 3 2026. Pembacanya Manajer Pengadaan.
+
+Tugas: Ringkas laporan menjadi briefing satu halaman. Gunakan hanya isi laporan. Tandai poin yang kamu ragukan.
+
+Format: Empat judul: Pengiriman, Kualitas, Biaya, Masalah Terbuka. Maksimal tiga poin per judul.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Sinar Teknik: **88%** on time, **3.5%** rejected, **+4.8%** against the contract.
+
+  - Three open issues. The battery replacement, the credit note, and the fixed menu list for Boga Prima.
+
+  - Nothing about a supplier that is not in the report.
+
+</Check>
+
+### Meeting notes to minutes
+
+► Start a new chat, attach M3\_Catatan\_Rapat\_Koordinasi\_4Nov2026.docx, and send: **"Buat notulen dari catatan ini."**
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah sekretaris rapat.
+
+Konteks: File terlampir adalah catatan informal rapat koordinasi bagian umum pada 4 November 2026.
+
+Tugas: Susun notulen dari catatan. Gunakan hanya isi catatan.
+
+Format: Tiga bagian. Keputusan sebagai daftar bernomor. Tindak Lanjut sebagai tabel Tindakan | Penanggung jawab | Tenggat. Hal yang Belum Diputuskan sebagai daftar. Jika penanggung jawab atau tenggat tidak ada, tulis "belum ditentukan".
+```
+
+<Check>
+
+**What to look for.**
+
+  - **2 decisions**: the monthly report moves to Thursday from December, and receipts are due in 7 days from 1 December.
+
+  - Actions. Agus compares 3 ATK vendors by 20 November. Dewi checks the ATK budget with **belum ditentukan** as the deadline. Siti writes the announcement the next week.
+
+  - One open item. The room booking system, with no decision and no owner for the clash data.
+
+</Check>
+
+## 4.3 Comparing Options and Checking Figures
+
+Copilot compares options, surfaces trade-offs, and structures your thinking. It does not make the decision.
+
+► Start a new chat and send:
+
+```text
+Peran: Kamu adalah analis proses di bagian umum.
+
+Konteks: Rapat ruang rapat lantai 5 sering bentrok. Ada tiga opsi. Opsi A: kalender bersama di Outlook, biaya Rp0, siap dalam 1 hari, risiko rendah. Opsi B: aplikasi pemesanan ruang, Rp18 juta per tahun, siap dalam 3 minggu, risiko sedang karena perlu integrasi. Opsi C: formulir online, biaya Rp0, siap dalam 1 minggu, risiko sedang karena diisi manual.
+
+Tugas: Bandingkan ketiga opsi. Jangan memilih. Hitung biaya selama dua tahun untuk setiap opsi.
+
+Format: Tabel dengan kolom Opsi | Biaya dua tahun | Waktu siap | Risiko. Di bawah tabel, dua pertukaran terbesar antara opsi.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Option B costs **Rp 36 million** over two years. Options A and C cost Rp 0.
+
+  - No recommendation. If Copilot picks an option, send: "Hapus rekomendasi. Saya yang memutuskan."
+
+</Check>
+
+### Verify a figure
+
+1.  Open the source next to the response.
+
+2.  Find each figure the response quotes.
+
+3.  Recompute totals and percentages with an Excel formula, such as =18\*2 for Option B.
+
+4.  Where a figure differs, correct it and ask Copilot to rewrite with the corrected figure.
+
+**Check.** Every figure has a source and a matching cell, or it does not go in the document.
+
+## 4.4 Executive Summaries and Presentation Outlines
+
+An executive summary states the result first, then the causes, then the decision needed.
+
+► In the chat from 4.2, with the supplier report attached, send:
+
+```text
+Peran: Kamu adalah asisten Manajer Umum.
+
+Konteks: Laporan kinerja pemasok kuartal 3 2026 harus dibaca Manajer Umum dalam dua menit.
+
+Tugas: Tulis ringkasan eksekutif. Gunakan hanya isi laporan.
+
+Format: 150 kata atau kurang. Urutan: hasil, dua penyebab utama, keputusan yang dibutuhkan.
+```
+
+<Check>
+
+**What to look for.**
+
+  - The first sentence says three of four suppliers met the target.
+
+  - The two causes are Sinar Teknik's late deliveries and its rejected units, with the extra re-delivery cost.
+
+  - The decision is a written warning and a re-evaluation before the contract renewal.
+
+</Check>
+
+► In the same chat, send a follow-up:
+
+```text
+Buat kerangka presentasi lima slide dari ringkasan di atas. Untuk setiap slide tulis judul dan tiga poin.
+```
+
+<Check>
+
+**What to look for.**
+
+Five slides, each with a title and three points. Save this outline. Module 5 builds a deck.
+
+</Check>
+
+## 4.5 Reading an Email Thread
+
+Long threads hide the latest facts. A price changes in message five, and the summary at the top still shows message one. Copilot reads the whole thread and can tell you which version is current. In Outlook you select **Summarize by Copilot** at the top of the thread. In this course you attach the thread as a file.
+
+### Lazy prompt
+
+► Start a new chat, attach M4\_Rangkaian\_Email\_Penawaran\_ATK.docx, and send: **"Rangkum email ini."**
+
+### Worked example
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah asisten Manajer Umum.
+
+Konteks: File terlampir adalah rangkaian enam email tentang perbandingan vendor ATK untuk kuartal 1 2027. Saya belum membacanya.
+
+Tugas: Rangkum rangkaian email. Gunakan hanya isi email. Jika sebuah informasi dikoreksi di email berikutnya, pakai versi terbaru dan sebutkan koreksinya.
+
+Format: Empat judul: Keputusan yang Diminta, Fakta Utama, Koreksi, Pertanyaan Terbuka. Maksimal tiga poin per judul.
+```
+
+<Check>
+
+**What to look for.**
+
+  - **Keputusan yang Diminta.** One vendor recommendation with the quarterly total and the reasons, before the meeting on Thursday 26 November at 10.00.
+
+  - **Fakta Utama.** Budget **Rp 12,000,000**. Quantity 200 reams of paper and 600 pens.
+
+  - **Koreksi.** Toko Sentosa charges **Rp 150,000** shipping per delivery, not free.
+
+  - The recommendation itself is the open item. If Copilot lists a question that no email asks, ask which email it came from.
+
+</Check>
+
+### Build the comparison table
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah analis pengadaan.
+
+Konteks: Kebutuhan satu kuartal adalah 200 rim kertas A4 dan 600 pulpen. Pengiriman dilakukan satu kali per kuartal.
+
+Tugas: Susun tabel perbandingan tiga vendor dan hitung total biaya kuartal untuk setiap vendor, termasuk ongkos kirim. Pakai angka terbaru dari email.
+
+Format: Tabel Vendor | Total kertas | Total pulpen | Ongkos kirim | Total kuartal | Waktu kirim | Pembayaran | Sampai lantai 5. Di bawah tabel, tulis rumus yang kamu pakai untuk satu vendor.
+```
+
+<Check>
+
+**What to look for.**
+
+  - **CV Maju Kertas** Rp 11,900,000. **Toko Sentosa** Rp 11,370,000. **PT Nusa Office Supply** Rp 11,625,000. All three are under the Rp 12,000,000 budget.
+
+  - If Toko Sentosa shows **Rp 11,220,000**, Copilot used the old email. Send: "Gunakan koreksi dari email kelima."
+
+  - Only PT Nusa delivers to the 5th floor. Check one total with =200\*49500+600\*2200+150000 in Excel.
+
+</Check>
+
+### Write the recommendation
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah staf pengadaan yang menulis kepada atasan.
+
+Konteks: Budi, Manajer Umum, meminta rekomendasi satu vendor ATK sebelum rapat hari Kamis. Saya memilih PT Nusa Office Supply karena pengirimannya tercepat (2 hari kerja), mengirim sampai lantai 5, pembayarannya 14 hari, dan totalnya Rp 11.625.000 masih di bawah anggaran Rp 12.000.000. Biayanya Rp 255.000 lebih tinggi dari Toko Sentosa.
+
+Tugas: Tulis email rekomendasi kepada Budi dengan Dewi di cc.
+
+Format: Subjek yang jelas, kurang dari 150 kata. Sebut pertukaran antara biaya dan kecepatan. Tutup dengan permintaan persetujuan.
+```
+
+<Check>
+
+**What to look for.**
+
+  - The subject names the vendor and the quarter. The body states **Rp 11.625.000** and the **Rp 255.000** difference.
+
+  - No claim about quality or service that the thread does not contain.
+
+  - The choice of vendor is yours. Copilot wrote the reasons you gave it. Change the reasons, and the email changes.
+
+</Check>
+
+## 4.6 One Message for Different Readers and Languages
+
+The same news goes to a manager, to the whole team, and sometimes to a colleague who reads English. Each reader needs a different length and tone. Copilot writes all versions in one pass, and you check that the facts stayed identical.
+
+► Start a new chat and send:
+
+```text
+Peran: Kamu adalah staf administrasi bagian umum.
+
+Konteks: Mulai 1 Desember 2026, kuitansi perjalanan dinas harus dikirim ke bagian Keuangan paling lambat 7 hari kalender setelah pegawai kembali. Sebelumnya batasnya 14 hari. Kuitansi yang terlambat diproses pada siklus pembayaran bulan berikutnya.
+
+Tugas: Tulis pengumuman perubahan ini dalam tiga versi untuk tiga pembaca.
+
+Format: Versi 1 untuk para manajer bagian, email formal, maksimal 80 kata. Versi 2 untuk seluruh staf, pesan grup WhatsApp, maksimal 40 kata, tanpa istilah teknis. Versi 3 untuk rekan yang membaca bahasa Inggris, email singkat dalam bahasa Inggris, maksimal 60 kata.
+```
+
+<Check>
+
+**What to look for.**
+
+  - All three versions state **1 December**, **7 days**, and Finance. The longer two mention that late receipts wait for the next month.
+
+  - Paste each version into Word and read the word count in the status bar. If one is over the limit, send: "Versi 2 masih lebih dari 40 kata. Persingkat."
+
+  - Compare the English version with the Indonesian one number by number.
+
+</Check>
+
+## 4.7 Turn a Policy into an FAQ and a Quiz
+
+A policy is complete and hard to read. Staff ask the same ten questions. Copilot turns the document into answers people can find, then into a short quiz for new joiners. Ask it to name the section behind each answer, so you can check it.
+
+► Start a new chat, attach M3\_Kebijakan\_Perjalanan\_Dinas\_v2.docx, and send:
+
+```text
+Peran: Kamu adalah staf SDM yang menyiapkan bahan untuk pegawai baru.
+
+Konteks: File terlampir adalah Kebijakan Perjalanan Dinas Versi 2, berlaku 1 Desember 2026.
+
+Tugas: Buat sepuluh pertanyaan yang paling mungkin ditanyakan pegawai, lengkap dengan jawabannya. Gunakan hanya isi kebijakan. Jika kebijakan tidak mengatur suatu hal, tulis "Tidak diatur di kebijakan, tanya Keuangan".
+
+Format: Tabel No | Pertanyaan | Jawaban | Bagian kebijakan.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Check six facts in the answers. Daily allowance **Rp 350,000** in town and **Rp 500,000** out of town, including meals and local transport. Hotel limit **Rp 900,000** in Jakarta and **Rp 750,000** elsewhere. Receipts within **7 calendar days**. Request **5 working days** before departure.
+
+  - Every answer names a section between 3 and 6. An answer with no section is a candidate for invention. Delete it or check it.
+
+</Check>
+
+► In the same chat, send:
+
+```text
+Dari sepuluh pertanyaan di atas, buat kuis lima soal pilihan ganda untuk pegawai baru. Setiap soal punya empat pilihan. Di akhir, tulis kunci jawaban dan bagian kebijakan di balik setiap jawaban.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Five questions, four options each, and an answer key with section numbers.
+
+  - Check the key against the file, one question at a time. A single wrong key means you re-check the whole quiz before anyone sees it.
+
+</Check>
+
+## 4.8 Reading Raw Logs
+
+A security log line is one long block of text. Reading it takes a trained eye and a lookup table. Copilot reads the block, explains it in plain words, and tells you what to ask next. The workbook M4\_Log\_Keamanan\_Windows.xlsx has four sheets of Windows security log lines. Three are masked samples. Hostnames show an X and addresses are hidden in part. With a log from a live system, mask first.
+
+Copilot explains what a line says. It cannot know whether the action was approved. That answer comes from the system owner, so each prompt below asks for questions to ask, not a verdict.
+
+### Job 1. Five PowerShell events
+
+The sheet **Powershell Activities** holds five process creation events. Each has a command line buried in 2,000 characters of text.
+
+► Start a new chat, attach M4\_Log\_Keamanan\_Windows.xlsx, and send:
+
+```text
+Peran: Kamu adalah analis keamanan TI yang menjelaskan log kepada staf non-teknis.
+
+Konteks: File terlampir berisi log Windows. Sheet Powershell Activities berisi lima peristiwa pembuatan proses. Kolom Raw Log berisi teks mentah.
+
+Tugas: Kelompokkan lima peristiwa menurut perintah yang dijalankan. Untuk setiap kelompok, jelaskan dalam bahasa sederhana apa yang dilakukan perintah itu, proses apa yang menjalankannya, dan apa yang perlu dipastikan dengan pemilik sistem. Jangan menyimpulkan bahwa ada serangan. Tulis juga apa yang tidak bisa disimpulkan dari log.
+
+Format: Tabel Kelompok | Jumlah peristiwa | Tanggal dan jam | Penjelasan sederhana | Dijalankan oleh | Perlu dipastikan.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Two groups. **Two events** run Add-MpPreference with ControlledFolderAccessAllowedApplications for EFRService.exe of Check Point Endpoint Security, on 17 November at 21:28 and 19 November at 06:07, started by cmd.exe. Microsoft Learn describes this command as allowing the named application to make changes in controlled folders.
+
+  - **Three events** run a PowerShell script named Uninstall-BloxOneEndpoint.ps1 from the domain policy share, started by gpscript.exe with -NoProfile -ExecutionPolicy Bypass, on 17 November at 21:04 and 21:05 and on 18 November at 20:20.
+
+  - The log shows what ran. It does not show who approved it. A good answer says so and lists questions for the endpoint team.
+
+</Check>
+
+► In the same chat, send: **"Tulis pesan Teams untuk tim endpoint, maksimal 80 kata, berisi dua pertanyaan yang harus mereka jawab. Jangan menyiratkan kesalahan."**
+
+### Job 2. One command that looks scary
+
+The sheet **ModuleLoggingCommandInvocation** holds one event. The text mentions Add-Type, a DLL, and -ExecutionPolicy Unrestricted. It reads like trouble. Is it?
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah analis keamanan TI yang menjelaskan log kepada staf non-teknis.
+
+Konteks: Sheet ModuleLoggingCommandInvocation berisi satu peristiwa log PowerShell yang sudah dimasking.
+
+Tugas: Jelaskan dalam bahasa sederhana apa yang terjadi, di server mana, atas nama akun apa, dan apa yang dimuat. Sebutkan petunjuk di dalam teks yang menunjukkan program mana yang memicunya. Lalu nilai apakah tampak rutin atau perlu ditindaklanjuti, dan sebutkan satu hal yang bisa saya periksa untuk memastikannya.
+
+Format: Tiga bagian dengan judul Apa yang terjadi, Petunjuk, dan Cara memastikan. Maksimal 120 kata.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Event on **19 November at 14:51**, account **SYSTEM**, command Add-Type loading VstsTaskSdk.dll.
+
+  - The folder names azagent, \_work, and \_tasks, and the task name IISWebAppManagementOnMachineGroup version 0.5.15, point to a pipeline agent running a web application deployment on that server.
+
+  - A good answer calls it consistent with a routine deployment and says to confirm it against the deployment history for that time. It does not call it safe on the log alone.
+
+</Check>
+
+### Job 3. 98 failed logons become an incident note
+
+The sheet **Multiple Login Failures** holds six rows with an Event Count column. Someone has to turn it into a ticket by lunch.
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah analis keamanan TI yang menulis catatan insiden.
+
+Konteks: Sheet Multiple Login Failures berisi enam baris log login gagal yang sudah dimasking. Kolom Event Count menunjukkan berapa kali kejadian yang sama terulang.
+
+Tugas: Susun catatan insiden. Sebutkan akun yang dituju, jenis login, protokol, alamat sumber, jam kejadian, dan arti kode kegagalan dalam bahasa sederhana. Hitung total percobaan gagal dan jelaskan cara menghitungnya. Tulis apa yang belum diketahui. Usulkan tiga langkah berikutnya tanpa menyatakan bahwa ini serangan.
+
+Format: Empat bagian dengan judul Ringkasan, Bukti, Yang belum diketahui, Langkah berikutnya. Setelah itu satu pesan untuk pemilik server, maksimal 60 kata.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Account **xas**, logon type **3** (network), **NTLM**, one source address, between **08:54:19 and 08:54:25** on 1 November. Status 0xC000006D and sub status 0xC0000064, with the reason "Unknown user name or bad password".
+
+  - Two rows show a count of **47**. One is event 4625, a failed logon. The other is event 4776, a credential check. They log the same attempts from two sides.
+
+  - **A catch.** The Event Count column adds up to **98**, but 98 is not the number of attempts. Adding a 47 from each event type counts the same attempts twice. A good answer explains this or states its assumption.
+
+  - A burst of 47 in six seconds against one account name fits password guessing, and it also fits a script with a stale password. The note says "needs review", and the owner of the account confirms.
+
+</Check>
+
+► Look up the sub status code in the Microsoft Learn page for event 4625 and compare it with Copilot's explanation. Note whether they agree.
+
+### Job 4. A month of logs, two incidents hidden in it
+
+The sheet **Log Mentah** is a simulated month of the same kind of log, with 44 rows. Hosts, accounts, and addresses are fictional. Most rows are routine. A few belong together, and nothing in the file says which.
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah analis keamanan TI yang menyusun laporan insiden untuk manajemen.
+
+Konteks: Sheet Log Mentah di file terlampir berisi 44 baris log keamanan Windows bulan November 2026. Sebagian besar rutin. Saya curiga ada kejadian yang saling terkait.
+
+Tugas: Pisahkan kejadian rutin dari yang perlu ditinjau. Untuk setiap kejadian yang perlu ditinjau, tulis apa yang terjadi, bukti dari log, dan apa yang belum diketahui. Cari hubungan antarkejadian, misalnya alamat sumber atau akun yang sama. Jangan menyatakan serangan. Tulis "perlu ditinjau".
+
+Format: Tiga bagian dengan judul Rutin, Perlu ditinjau, dan Hubungan antarkejadian. Bagian kedua berupa tabel Tanggal dan jam | Host | Akun | Apa yang terjadi | Bukti. Akhiri dengan linimasa singkat dan satu paragraf ringkasan untuk Manajer TI, maksimal 100 kata.
+```
+
+<Check>
+
+**What to look for.**
+
+  - **14 November, 02:13 to 02:17.** **12** failed logons for administrator from 10.20.4.77, four each on CKR-DC01, CKR-FS01, and CKR-APP01. A **successful** logon follows at **02:19** on CKR-FS01, then whoami /all and a Domain Admins lookup at 02:21.
+
+  - **21 to 22 November.** svc\_backup logs on by remote desktop to CKR-SQL01 at **23:41** from the **same address, 10.20.4.77**. At 00:05 the account tmp\_admin2 is created on CKR-DC01 by svc\_backup, and at 00:06 it joins Administrators.
+
+  - **23 November, 10:12.** On CKR-WS013, WINWORD.EXE starts PowerShell hidden with an encoded command. The text it decodes to is harmless, but the pattern is what to flag.
+
+  - **Routine, and it should say so.** A lockout of dewi.k on 9 November after five bad passwords from the computer she uses, followed by a normal logon. Pipeline deployments. One single typo.
+
+  - The link between the first two events is the shared address. If Copilot lists them as separate incidents, send: **"Apakah ada hubungan antara kedua kejadian itu? Tunjukkan buktinya."**
+
+  - If Copilot reports fewer rows than 44 or misses an event above, send: **"Berapa baris yang kamu baca?"** Large files can be read in part.
+
+</Check>
+
+► In the same chat, send: **"Tulis tiga pertanyaan untuk pemilik akun svc\_backup, tanpa menyiratkan bahwa dia bersalah."**

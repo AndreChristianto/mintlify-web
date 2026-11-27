@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Pertamina EP: Microsoft Copilot and AI Agents",
   "colors": {
     "primary": "#16A34A",
     "light": "#07C983",
@@ -9,64 +9,51 @@
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "groups": [
       {
-        "group": "Getting Started",
+        "group": "Start here",
         "pages": [
           "index",
           "quickstart"
         ]
+      },
+      {
+        "group": "Day 1: Copilot for Daily Work",
+        "pages": [
+          "day-1/overview",
+          "day-1/module-1",
+          "day-1/module-2",
+          "day-1/module-3",
+          "day-1/module-4",
+          "day-1/module-5",
+          "day-1/module-6",
+          "day-1/final-project"
+        ]
+      },
+      {
+        "group": "Day 2: AI Agents in Microsoft Copilot",
+        "pages": [
+          "day-2/overview",
+          "day-2/module-7",
+          "day-2/module-8",
+          "day-2/module-9",
+          "day-2/module-10",
+          "day-2/module-11",
+          "day-2/final-project"
+        ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
   },
   "contextual": {
     "options": [
       "copy",
       "view",
       "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+      "claude"
     ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
   }
 }

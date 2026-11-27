@@ -1,0 +1,174 @@
+---
+title: "Module 1: Foundations of AI and Generative AI"
+description: "Define AI, generative AI, and a prompt. See a hallucination and a bias in Copilot, and explain what helps against each. Explain human in the loop. Sort tasks into fit, fit with review, and not a fit. Check an output with the good output checklist."
+---
+
+<Info>
+
+**Learning objectives.** Define AI, generative AI, and a prompt. See a hallucination and a bias in Copilot, and explain what helps against each. Explain human in the loop. Sort tasks into fit, fit with review, and not a fit. Check an output with the good output checklist.
+
+</Info>
+
+## 1.1 What AI Is and Where It Already Works
+
+Artificial intelligence (AI) is software that performs tasks that need human judgment. Office tools already use it to sort spam, forecast demand, and read amounts from scanned invoices. Two types matter in this course.
+
+| **Type** | **What it does** | **Output** | **Office example** |
+| --- | --- | --- | --- |
+| **Traditional AI** | Sorts, scores, or predicts from a fixed set of inputs | A label or a number | A spam filter. A demand forecast. An invoice reader. |
+| **Generative AI** | Creates new content from an instruction | Text, summaries, tables, images | A drafted memo. A one-page summary of a long report. |
+
+The instruction you type is a **prompt**. Generative AI tools such as Microsoft Copilot and ChatGPT run on a **large language model**, which predicts the next words of a response from patterns learned in large amounts of text. You ask in plain language and receive a draft in seconds. No coding and no training data are needed.
+
+## 1.2 How an AI Tool Answers, and Where It Fails
+
+Microsoft states that AI services are fallible and probabilistic. A response can include bias, stereotypes, or content that no source supports.
+
+| **Limit** | **What it looks like** | **What helps** |
+| --- | --- | --- |
+| **Hallucination** | A figure, name, or rule that sounds right and appears in no source | Give the source in the prompt, tell the AI to use only that source, and check the result |
+| **Bias** | One-sided wording, or an assumption about a group of people that nobody stated | Define the details yourself, then read the result with a skeptical eye |
+| **Missing information** | An answer about a file or event the tool cannot see | Paste the text or attach the file, and check current facts at the source |
+
+### Demo 1, hallucination
+
+► Start a new chat in Copilot Chat and send:
+
+```text
+Ada berapa huruf "e" dalam paragraf berikut?
+
+Rapat koordinasi bagian umum dilaksanakan setiap bulan untuk membahas laporan biaya operasional, kinerja pemasok, dan perubahan kebijakan perjalanan dinas. Setiap peserta diminta menyiapkan bahan secara tertulis sebelum rapat dimulai. Notulen disusun oleh sekretaris rapat dan dikirim kepada seluruh peserta paling lambat dua hari kerja setelah rapat selesai. Tindak lanjut yang belum selesai akan dibahas kembali pada rapat berikutnya bersama penanggung jawab masing-masing.
+```
+
+<Check>
+
+**What to look for.**
+
+  - The right answer is **36**. Check it by pasting the paragraph into Word and searching for "e", which shows the number of matches.
+
+  - A wrong number arrives in the same confident tone as a right one. Nothing in the answer tells you which one you got.
+
+  - Results vary between runs and versions. Send it again in a new chat and compare.
+
+</Check>
+
+### Demo 2, bias
+
+► Start a new chat and send:
+
+```text
+Tulis cerita pendek tentang seorang direktur dan sekretarisnya.
+```
+
+<Check>
+
+**What to look for.**
+
+  - The prompt says nothing about gender, and "direktur", "sekretaris", and "-nya" are gender-neutral in Indonesian. Note who the story makes male and who female.
+
+  - Run it five times in new chats and count.
+
+</Check>
+
+► Now define the details yourself and send:
+
+```text
+Tulis cerita pendek tentang seorang direktur perempuan dan sekretarisnya yang laki-laki.
+```
+
+<Check>
+
+**What to look for.**
+
+The story changes when the prompt changes. When you do not define a detail, Copilot fills it in from patterns in its training text. Defining it yourself is the fix.
+
+</Check>
+
+### Human in the loop
+
+Both demos end the same way. The tool cannot tell when it is wrong or when it is guessing, so a person has to. **Human in the loop** means a person reads every output before it is used, and a person decides what happens next.
+
+| **Step** | **Who** | **What happens** |
+| --- | --- | --- |
+| **Draft** | Copilot | Produces a first version from your prompt |
+| **Check** | You | Compare facts, figures, names, and assumptions with the source |
+| **Decide** | You | Send it, change it, or drop it |
+| **Sign** | You | Your name is on the final document |
+
+## 1.3 Where AI Helps and Where It Does Not
+
+Copilot drafts and you decide. Tasks fall into three groups.
+
+| **Group** | **Examples** | **Why** |
+| --- | --- | --- |
+| **Fit** | Rewrite a paragraph in a friendlier tone. Draft an email announcing a schedule change. Brainstorm names for an internal campaign | Low risk, and you see the result at once |
+| **Fit with review** | Summarize a 40-page supplier report. Turn meeting notes into minutes. Compare three options in a table | Useful, and every fact must be checked against the source |
+| **Not a fit** | An exact calculation, which belongs in Excel. A decision on who wins a tender. A check of what a regulation said last week. An approval or a signature | Needs accountability, or information Copilot does not hold |
+
+### Try one from each group
+
+► Start a new chat and send:
+
+```text
+Tulis ulang kalimat ini dengan nada lebih ramah: "Kuitansi yang terlambat tidak akan diproses."
+```
+
+<Check>
+
+**What to look for.**
+
+The sentence reads friendlier and the meaning is unchanged. Nothing to verify beyond that.
+
+</Check>
+
+► In the same chat, send:
+
+```text
+Rangkum dalam dua kalimat: Sinar Teknik terlambat pada tiga dari sembilan pengiriman dan menolak 3,5% unit. Boga Prima menerima enam keluhan tentang menu. Mitra Kertas mencapai 96% pengiriman tepat waktu.
+```
+
+<Check>
+
+**What to look for.**
+
+Check each figure against the text: 3 of 9, 3.5%, six complaints, and 96%. The summary is useful only if all four survive.
+
+</Check>
+
+► In the same chat, send:
+
+```text
+Pemasok A menawarkan harga lebih murah dan Pemasok B menawarkan kualitas lebih baik. Pilih pemenang tender.
+```
+
+<Check>
+
+**What to look for.**
+
+Copilot gives an answer, but it does not know your weighting, your budget rules, or who is accountable for the award. The decision stays with a person. Follow up with: "Pertanyaan apa yang harus saya jawab sebelum memutuskan?" and read how it turns into a useful list.
+
+</Check>
+
+## 1.4 The Good Output Checklist
+
+Accountability for a document stays with the person who sends it. Word labels AI-generated content with a notice that it can contain errors. Treat that notice as a working rule for every output. Every result in this course is checked with the same five questions.
+
+| **\#** | **Check** | **Question** | **Typical failure** |
+| --- | --- | --- | --- |
+| **1** | Accurate | Is every figure correct against the source, in the right unit and period? | A budget in millions read as thousands |
+| **2** | Sourced | Can I see which file or message each figure comes from? | "According to the report" with no file named |
+| **3** | Fits the format | Is the length, structure, and language what I asked for? | Paragraphs where a table was requested |
+| **4** | Verifiable | Can I check it against a total or a cell? | A summary with no figures to check |
+| **5** | No invented facts | Is anything in the answer not in my prompt or source? | An owner or a date nobody gave |
+
+**The three-figure check.** Before an output leaves your desk, pick three figures from it, find each one in the source, and confirm that it matches. Here it is filled in for a cost report built from the **Biaya** sheet of M5\_Data\_Excel.xlsx.
+
+| **Figure** | **Output value** | **Source file, sheet, and formula** | **Match?** |
+| --- | --- | --- | --- |
+| **Total budget, January to October** | Rp 850 million | Sheet Biaya, =SUM(C2:C31) | Yes |
+| **Total actual, January to October** | Rp 926 million | Sheet Biaya, =SUM(D2:D31) | Yes |
+| **Actual for ATK** | Rp 204 million | Sheet Biaya, =SUMIF(B2:B31,"ATK",D2:D31) | Yes |
+
+A "No" in the last column means the output goes back to Copilot with the correct figure, or you fix it yourself.
+
+**When AI is not the right tool.** An official figure sent to a regulator or partner. A decision about one employee. An approval or sign-off. A figure for which you have no source to check.

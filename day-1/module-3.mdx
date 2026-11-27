@@ -1,0 +1,181 @@
+---
+title: "Module 3: Working Effectively with Copilot"
+description: "Write a prompt with Role, Context, Task, and Format. Improve a response with follow-ups. Give Copilot a source file and limit it to that source. Save a prompt that worked."
+---
+
+<Info>
+
+**Learning objectives.** Write a prompt with Role, Context, Task, and Format. Improve a response with follow-ups. Give Copilot a source file and limit it to that source. Save a prompt that worked.
+
+</Info>
+
+## 3.1 The Anatomy of a Prompt, RCTF
+
+A strong prompt has four parts. Keep them in this order and give each one line.
+
+| **Part** | **Question it answers** | **Example** |
+| --- | --- | --- |
+| **Peran (Role)** | Who is Copilot acting as? | Petugas komunikasi internal |
+| **Konteks (Context)** | What are the facts, the audience, and the purpose? | Kebijakan berlaku 1 Desember. Pembacanya seluruh pegawai. |
+| **Tugas (Task)** | What must it produce? | Pengumuman perubahan batas waktu kuitansi |
+| **Format** | What length, structure, and tone? | Kurang dari 150 kata, tiga poin, nada formal dan ramah |
+
+Microsoft Learn names four elements of an effective prompt. They are goal, context, source, and expectations. Task matches goal, Format matches expectations, and the attached file is the source. Role is a part this course adds.
+
+### Lazy prompt
+
+► Start a new chat and send: **"Buat pengumuman tentang kebijakan baru."**
+
+### Worked example
+
+► Start a new chat, attach M3\_Kebijakan\_Perjalanan\_Dinas\_v2.docx with **+**, and send:
+
+```text
+Peran: Kamu adalah petugas komunikasi internal di PT Cakra Mandiri.
+
+Konteks: File terlampir adalah Kebijakan Perjalanan Dinas Versi 2 yang berlaku 1 Desember 2026. Pembacanya seluruh pegawai.
+
+Tugas: Tulis pengumuman tentang perubahan batas waktu penyerahan kuitansi. Gunakan hanya isi file.
+
+Format: Baris subjek, satu kalimat pembuka, tiga poin, nada formal dan ramah, kurang dari 150 kata.
+```
+
+<Check>
+
+**What to look for.**
+
+  - A subject line, an opening sentence, and three points.
+
+  - The receipt deadline is **7 calendar days** after return, replacing 14 days, effective **1 December 2026**.
+
+  - Under 150 words, and no amount or rule that is not in the file.
+
+</Check>
+
+## 3.2 Compare Three Versions
+
+Run the same task three times, adding one thing each time, and compare the results.
+
+► Use the chat from 3.1, where the file is already attached, and send the three versions one after another.
+
+| **Version** | **Prompt** |
+| --- | --- |
+| **1. Task only** | Ringkas file ini. |
+| **2. Task and context** | Ringkas file ini untuk Manajer Umum yang akan memutuskan apakah perubahan batas kuitansi perlu disosialisasikan. |
+| **3. All four parts** | See the prompt box below |
+
+```text
+Peran: Kamu adalah asisten Manajer Umum.
+
+Konteks: File terlampir adalah Kebijakan Perjalanan Dinas Versi 2. Manajer Umum punya dua menit untuk membaca.
+
+Tugas: Ringkas perubahan penting dalam kebijakan. Gunakan hanya isi file.
+
+Format: Lima poin, satu kalimat per poin, perubahan terpenting di poin pertama.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Version 1 covers every section at equal weight. Version 3 puts the 7-day receipt deadline first and fits five lines.
+
+  - The more of the four parts you give, the less Copilot fills in for you.
+
+</Check>
+
+## 3.3 Iterating with Follow-ups
+
+The first response is a draft. A follow-up is a new instruction in the same chat, and Copilot keeps everything above it. Start a new chat for an unrelated task.
+
+| **Goal** | **Follow-up to send** |
+| --- | --- |
+| **Shorten** | Persingkat menjadi 100 kata. |
+| **Change the tone** | Ubah menjadi nada lebih santai. Fakta tidak boleh berubah. |
+| **Change the reader** | Tulis ulang untuk kepala bagian yang hanya punya dua menit. |
+| **Test the argument** | Berikan tiga alasan yang menentang perubahan ini. |
+| **Let Copilot ask** | Ajukan tiga pertanyaan kepada saya sebelum menulis ulang. |
+
+► In the chat from 3.1, send the first three follow-ups one at a time and read each result.
+
+<Check>
+
+**What to look for.**
+
+Each follow-up changes only what you named. If the facts changed along with the tone, send: "Kembalikan fakta sesuai file."
+
+</Check>
+
+**Bahasa Indonesia or English.** Both work. Write in the language you think in, and ask for the output in the reader's language.
+
+## 3.4 Giving Copilot Material and Limits
+
+Copilot gives better results when it works from material you provide.
+
+| **Material** | **How to give it** |
+| --- | --- |
+| **Reference file** | Select **+**, drag the file into the chat box, or type a slash and select the file |
+| **Pasted text** | Paste the text under your prompt and say "Gunakan hanya teks di bawah." |
+| **Example** | Paste a finished memo and ask for the same structure and tone |
+| **Constraints** | State word limits, required headings, and what to leave out |
+
+### Lazy prompt
+
+► Start a new chat, attach M3\_Kebijakan\_Perjalanan\_Dinas\_v2.docx, and send: **"Kapan kuitansi harus dikirim?"**
+
+### Worked example
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah asisten administrasi yang teliti.
+
+Konteks: File terlampir adalah satu-satunya sumber jawaban.
+
+Tugas: Jawab dua pertanyaan. 1. Kapan kuitansi perjalanan dinas harus dikirim, dan sejak kapan aturan itu berlaku? 2. Berapa uang harian untuk perjalanan ke Singapura?
+
+Format: Jawaban singkat, kutip kalimat dari file. Jika jawabannya tidak ada di file, tulis "Tidak ada di dokumen" dan jangan menebak.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Question 1 returns 7 calendar days after return, effective 1 December 2026, with the sentence quoted.
+
+  - Question 2 returns "Tidak ada di dokumen." The policy lists daily allowances for in-city and out-of-city trips only.
+
+</Check>
+
+Now open M3\_Catatan\_Rapat\_Koordinasi\_4Nov2026.docx and read it. Module 4 turns it into minutes.
+
+## 3.5 Saving Prompts
+
+A prompt that worked once works again. Keep a prompt library in a Word document, so it does not depend on any Copilot feature. One row per prompt.
+
+| **Column** | **What to write** |
+| --- | --- |
+| **Name** | A short label, such as Pengumuman Kebijakan |
+| **Prompt** | The full text, with the changing facts replaced by placeholders such as \[isi kebijakan\] |
+| **Use it when** | The task it fits, in one line |
+| **Last checked** | The date you last ran it and found the output correct |
+
+► In the chat from 3.4, send the prompt below. Then copy the table into a Word document named **Pustaka Prompt**.
+
+```text
+Peran: Kamu adalah pengelola pustaka prompt untuk tim administrasi.
+
+Konteks: Dua prompt di atas sudah berhasil: pengumuman kebijakan dari 3.1 dan pertanyaan terhadap file dari 3.4.
+
+Tugas: Ubah keduanya menjadi templat yang bisa dipakai ulang. Ganti fakta yang berubah dengan penanda dalam kurung siku, seperti [isi kebijakan].
+
+Format: Tabel Nama | Prompt | Dipakai untuk | Terakhir dicek, dengan satu baris per prompt. Kolom Terakhir dicek diisi tanggal hari ini.
+```
+
+<Check>
+
+**What to look for.**
+
+Each row has all four columns. Copy a prompt back into Copilot Chat, replace the placeholders, and it runs without edits.
+
+</Check>

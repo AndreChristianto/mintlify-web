@@ -1,0 +1,130 @@
+---
+title: "Module 8: Working with Prebuilt Agents"
+description: "Run one task in each Microsoft coach. Explain what a coach adds to a plain chat. Check what an agent can read before you give it a task."
+---
+
+<Info>
+
+**Learning objectives.** Run one task in each Microsoft coach. Explain what a coach adds to a plain chat. Check what an agent can read before you give it a task.
+
+</Info>
+
+## 8.1 The Coaches
+
+| **Coach** | **What it does** | **Task in this module** |
+| --- | --- | --- |
+| **Writing Coach** | Gives feedback on clarity, coherence, grammar, and tone. Adjusts tone and tailors text to an audience | Rewrite an internal announcement |
+| **Idea Coach** | Guides brainstorming through questions and helps organize and prioritize ideas | Generate and narrow options for a process improvement |
+| **Prompt Coach** | Helps create, analyze, and correct prompts, and checks them against Responsible AI guidelines | Send a vague request and read how the coach restructures it |
+| **Career Coach** | Builds development plans and analyzes skill gaps | Plan a development goal |
+| **Learning Coach** | Breaks a topic into simple, intermediate, and detailed summaries and builds learning plans | Build a study plan for an unfamiliar topic |
+
+## 8.2 Writing Coach
+
+### Lazy prompt
+
+► In the Agent Store, open **Writing Coach**, select **Add** if needed, and send: **"Perbaiki pengumuman ini."** followed by the text below.
+
+```text
+Diberitahukan kepada seluruh pegawai bahwa kuitansi perjalanan dinas sekarang harus dikumpulkan paling lambat 7 hari setelah pulang, tolong diperhatikan ya karena kalau telat nanti dibayarnya bulan depan. Aturan ini berlaku mulai 1 Desember 2026.
+```
+
+### Worked example
+
+► In the same chat, send:
+
+```text
+Peran: Kamu adalah editor komunikasi internal.
+
+Konteks: Teks di atas adalah pengumuman untuk seluruh pegawai PT Cakra Mandiri.
+
+Tugas: Tulis ulang dengan nada formal dan ramah. Jangan ubah fakta.
+
+Format: Kurang dari 120 kata. Satu paragraf pembuka dan tiga poin.
+```
+
+<Check>
+
+**What to look for.**
+
+  - **7 days**, **1 December 2026**, and the late-payment consequence all remain.
+
+  - The coach gives feedback on clarity and tone along with the rewrite.
+
+</Check>
+
+## 8.3 Idea Coach
+
+► Open **Idea Coach** and send:
+
+```text
+Peran: Kamu adalah fasilitator ide.
+
+Konteks: Pengajuan pembelian internal di PT Cakra Mandiri membutuhkan waktu lama untuk disetujui.
+
+Tugas: Bantu saya menghasilkan ide untuk mempersingkat waktu persetujuan, lalu bantu saya mempersempit daftar menjadi tiga.
+
+Format: Ajukan pertanyaan satu per satu. Akhiri dengan tiga ide dan satu alasan untuk masing-masing.
+```
+
+<Check>
+
+**What to look for.**
+
+The coach asks questions before it lists ideas. It ends with three ideas that you can name and rank.
+
+</Check>
+
+## 8.4 Prompt Coach
+
+### Lazy prompt
+
+► Open **Prompt Coach** and send: **"Buat presentasi tentang kebijakan baru."**
+
+<Check>
+
+**What to look for.**
+
+The coach asks questions before it rewrites the prompt. The questions map to Peran, Konteks, Tugas, and Format. Send the improved prompt in Copilot Chat to see the difference.
+
+</Check>
+
+## 8.5 Career Coach and Learning Coach
+
+► Open **Career Coach** and send:
+
+```text
+Peran: Kamu adalah pelatih karier.
+
+Konteks: Saya koordinator administrasi. Tujuan saya memimpin tim bagian umum dalam dua tahun.
+
+Tugas: Susun rencana pengembangan dan daftar kesenjangan keterampilan saya.
+
+Format: Tabel dengan kolom Keterampilan | Kondisi sekarang | Langkah pengembangan.
+```
+
+► Open **Learning Coach** and send:
+
+```text
+Peran: Kamu adalah pelatih belajar.
+
+Konteks: Saya belum pernah memakai Excel untuk analisis data.
+
+Tugas: Berikan ringkasan sederhana tentang dasar analisis data di Excel, lalu susun rencana belajar empat minggu.
+
+Format: Ringkasan tiga kalimat, lalu tabel Minggu | Topik | Latihan.
+```
+
+<Check>
+
+**What to look for.**
+
+Each response follows the format you asked for. The development plan lists gaps you can discuss with your manager. The study plan has four rows.
+
+</Check>
+
+## 8.6 What a Coach Adds, and What It Can Read
+
+A plain chat answers the first thing you type. A coach holds fixed instructions. It asks questions first, follows one method every time, and stays on its job. That is all an agent is, and Module 10 builds two.
+
+Open the details pane before you give an agent a task, and read its knowledge and permissions. Keep the data types from Module 6 out of the prompt. Those are employee records, supplier contracts, financial figures, and operational plans.

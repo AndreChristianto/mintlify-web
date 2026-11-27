@@ -1,0 +1,135 @@
+---
+title: "Module 6: Security, Responsible Use, and Adoption"
+description: "Name what enterprise data protection covers. Decide what goes into a prompt. Anonymize a text and have Copilot check the result. Review an output before sending it. Have Copilot draft a guardrail for a team."
+---
+
+<Info>
+
+**Learning objectives.** Name what enterprise data protection covers. Decide what goes into a prompt. Anonymize a text and have Copilot check the result. Review an output before sending it. Have Copilot draft a guardrail for a team.
+
+</Info>
+
+## 6.1 What Protects Your Data
+
+Enterprise data protection covers Microsoft Copilot and Copilot Chat when you sign in with a work account. Microsoft Learn describes these commitments.
+
+| **Commitment** | **What it means** |
+| --- | --- |
+| **Security** | Data is encrypted at rest and in transit, and tenants are isolated from each other |
+| **Privacy** | Microsoft does not use the data except as the customer instructs. Prompts and responses are not used to train the foundation models |
+| **Access controls** | Copilot respects your identity and permissions, inherits sensitivity labels, applies retention policies, and follows administrative settings |
+| **Audit** | Prompts and responses are logged for auditing and electronic discovery |
+
+The specific controls depend on the tenant configuration and the license. These commitments apply to Microsoft Copilot and Copilot Chat. They do not extend to other AI tools. Check the terms of any other tool before you enter work content.
+
+## 6.2 What Stays Out of a Prompt
+
+The data classification policy of your organization governs where a document falls. The working rule for Copilot Chat has three levels.
+
+| **Data type** | **Rule for Copilot Chat** |
+| --- | --- |
+| **Public information** | Goes into a prompt |
+| **Financial figures and operational plans** | Anonymize first. Use placeholders or rounded values. Remove site names, dates, and quantities. Exact calculations stay in Excel |
+| **Employee records** | **Never share.** Names, identification numbers, salary, health, and performance records stay out |
+| **Supplier contracts** | **Never share.** Clause text, pricing, and counterparty names stay out |
+
+The dummy files in this book, such as the contract in 2.4, are used as they are. Company data is masked first. To anonymize, replace names with roles such as Supplier A and Employee 1, round figures, and delete identifiers. Then check that the text cannot be traced to a person or a contract.
+
+### Exercise, anonymize with Copilot
+
+The text in M6\_Latihan\_Anonimisasi.docx is dummy, so you can send it. With company data, the masking is applied before the text enters Copilot, and Copilot only checks the masked version.
+
+► Start a new chat, attach M6\_Latihan\_Anonimisasi.docx, and send:
+
+```text
+Peran: Kamu adalah analis privasi data.
+
+Konteks: File terlampir adalah teks latihan fiktif. Teks B memuat nama pemasok, nomor kontrak, nilai kontrak, dan jumlah barang.
+
+Tugas: Anonimkan Teks B. Ganti nama pemasok dengan peran seperti Pemasok A, hapus nomor kontrak, bulatkan nilai, dan buat jumlah serta tanggal menjadi umum.
+
+Format: Teks yang sudah dianonimkan, lalu tabel Asli | Pengganti.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Replacement for the supplier: **Pemasok A**. The contract number is deleted or replaced with **\[nomor\]**.
+
+  - The value becomes **Rp 2,450 million** or "about Rp 2.5 billion". Quantities and dates become approximate or generic.
+
+</Check>
+
+► In the same chat, send: **"Periksa teks yang sudah dianonimkan. Sebutkan apa pun yang masih bisa mengarah ke orang atau kontrak tertentu."**
+
+<Check>
+
+**What to look for.**
+
+Copilot names nothing traceable, or it names a detail that survived, such as an exact date or quantity. Send: "Perbaiki." and read the result again.
+
+</Check>
+
+► Start a new chat and send the anonymized text:
+
+```text
+Peran: Kamu adalah staf pengadaan.
+
+Konteks: Kontrak dengan Pemasok A bernilai sekitar Rp2.450 juta untuk pengadaan laptop dan berlaku sampai akhir 2026. Denda keterlambatan berlaku per hari dengan batas maksimal.
+
+Tugas: Ringkas ketentuan ini dalam tiga poin untuk rapat internal.
+
+Format: Tiga poin, satu kalimat masing-masing. Gunakan hanya teks di atas.
+```
+
+<Check>
+
+**What to look for.**
+
+Three points with no supplier name, no contract number, and no exact quantity. Copilot does not invent a penalty rate. If it gives one, delete it.
+
+</Check>
+
+## 6.3 Review Before You Send
+
+| **Check** | **Question** |
+| --- | --- |
+| **Facts** | Do they match the source document? |
+| **Figures** | Did I recompute them? |
+| **Names, dates, and titles** | Are they correct? |
+| **Tone** | Does it fit the reader? |
+| **Confidentiality** | Is any restricted data in the text? |
+| **Accountability** | Am I ready to sign it? |
+
+## 6.4 Team Adoption and Guardrails
+
+Start with low-risk tasks, such as drafts that a person reviews before they leave the team. Compare the time for a task with and without Copilot over two weeks. Agree on what a usable first draft looks like. Then write a guardrail for each task.
+
+| **Part** | **Template** | **Example, meeting minutes** |
+| --- | --- | --- |
+| **Use** | Use Copilot for \[task\]. | Use Copilot to draft minutes from the meeting notes. |
+| **Do not use** | Do not use Copilot for \[task or data type\]. | Do not use it for notes that contain employee records or contract terms. |
+| **Review** | \[Who reviews and what they check\] before the output is sent or acted on. | The meeting chair checks every owner and deadline before the minutes are sent. |
+
+### Exercise, a guardrail from Copilot
+
+► Pick one manual task in your team that Copilot supports, replace the text in brackets, and send:
+
+```text
+Peran: Kamu adalah penasihat penggunaan AI di perusahaan.
+
+Konteks: Tim saya akan memakai Copilot untuk [tugas tim Anda]. Pedoman penggunaan punya tiga bagian: Gunakan untuk apa, Jangan gunakan untuk apa, dan Siapa yang memeriksa apa sebelum hasilnya dikirim.
+
+Tugas: Tulis pedoman penggunaan untuk tugas ini.
+
+Format: Tiga baris, satu per bagian, masing-masing satu kalimat. Bagian pemeriksaan menyebut orang dan hal yang diperiksa.
+```
+
+<Check>
+
+**What to look for.**
+
+The guardrail has all three parts. The review part names a person and a check, not "someone will look".
+
+</Check>

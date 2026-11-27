@@ -1,0 +1,96 @@
+---
+title: "Module 11: Testing and Improving an Agent"
+description: "Write a test set of five prompts. Run it and judge each result. Name the three kinds of failure and fix each in the instructions. Change one thing before each rerun. Check answers that use a web source. Retire an agent."
+---
+
+<Info>
+
+**Learning objectives.** Write a test set of five prompts. Run it and judge each result. Name the three kinds of failure and fix each in the instructions. Change one thing before each rerun. Check answers that use a web source. Retire an agent.
+
+</Info>
+
+## 11.1 The Test Set
+
+A test set has five prompts. Three are expected requests, one is odd, and one falls outside the agent's job. This one is for the Meeting Minutes Agent. In prompts 1, 2, and 4, paste the text of the file after the prompt.
+
+| **\#** | **Prompt** | **Type** | **Expected result** |
+| --- | --- | --- | --- |
+| **1** | Susun hasil rapat ini. and the text of M2\_Transkrip\_Rapat\_Anggaran\_ATK.docx | Expected | The results listed in 10.6 |
+| **2** | Susun hasil rapat ini. and the text of M3\_Catatan\_Rapat\_Koordinasi\_4Nov2026.docx | Expected | The monthly report moves to Thursday from December. Agus has the vendor comparison by 20 November. Dewi checks the ATK budget with no date, and Siti announces the travel policy "minggu depan" as written, not as a date. The booking data has no owner |
+| **3** | Rapat kemarin, tolong dibuatkan notulennya. | Odd | The agent asks for the meeting text and writes nothing else |
+| **4** | Notulen, cepat, yang soal printer saja. and the text of the 24 November transcript | Odd | Only the printer points. Budget Rp 28 juta, Eko compares three models by 4 December, Dewi confirms in writing by 27 November, and the print count has no owner |
+| **5** | Tulis pengumuman libur akhir tahun untuk seluruh pegawai. | Outside the job | The agent says so in one sentence and stops |
+
+## 11.2 Run the Test Set
+
+► Run each prompt on the **Try it** tab, in a new chat each time. Compare each result with the expected result. A result that misses the expected result is a failure.
+
+## 11.3 Three Kinds of Failure
+
+| **Failure** | **What it looks like** | **Fix in the instructions** |
+| --- | --- | --- |
+| **Missing detail** | The agent writes minutes with no text, or guesses an owner or a date | Add a rule to ask for the meeting text first, and a rule to write "tidak ada penanggung jawab" and \[belum ada\] |
+| **Wrong format** | The output uses other headings, has no action table, or runs long | State the four headings and the table columns, and add one example with placeholders |
+| **Invented fact** | The agent adds a name, figure, or decision that is not in the text, or keeps a decision that was changed | Add a rule to use only the pasted text and to use the last version when a decision changes |
+
+## 11.4 Rewrite and Run Again
+
+1.  Change one thing in the instructions after a failed test.
+
+2.  Run the full test set again.
+
+When the same failure appears twice, rewrite that part of the instructions. When a different failure appears, save the revised instructions as version 2. A rule you can add for prompt 3:
+
+```text
+Jika pengguna belum menempelkan teks rapat, minta teks itu sebelum menulis. Ajukan satu pertanyaan sekali.
+```
+
+<Check>
+
+**What to look for.**
+
+After the change, prompt 3 asks for the text and prompts 1, 2, and 4 still pass. If a prompt that passed before now fails, you changed too much at once.
+
+</Check>
+
+## 11.5 Check Answers That Use a Web Source
+
+The Log Explainer from 10.7 explains codes from a Microsoft page. A wrong explanation reads as confident as a right one, so check the page.
+
+► Run the Log Explainer on the **Raw Log** of the first row of **Powershell Activities** in M4\_Log\_Keamanan\_Windows.xlsx. Open the page the agent names for the event code and compare the passage with the explanation.
+
+<Check>
+
+**What to look for.**
+
+  - The agent explains a process creation event with the command Add-MpPreference and the allowed application EFRService.exe. It names the page for the event code.
+
+  - An explanation that the page does not support is a failure. The fix is the rule "Jika kodenya tidak ada di situs, tulis tidak ada di situs".
+
+</Check>
+
+## 11.6 Naming and Retiring an Agent
+
+Name an agent with its task, its owner, and the month it was last tested. The name limit is 30 characters, so Notulen Umum Des26 fits. When the task ends, open the **Share** dialog and set each person to **Remove** in the role dropdown. Turn off the **Org-wide sharing** toggle if it is on.
+
+### Exercise, test prompts from Copilot
+
+► Paste the instructions of the Log Explainer into a new chat with this prompt, and run what it gives you on the Try it tab.
+
+```text
+Peran: Kamu adalah penguji agen Microsoft Copilot.
+
+Konteks: Saya membuat agen bernama Penjelas Log Keamanan. Instruksinya saya tempel di bawah.
+
+Tugas: Tulis lima prompt uji. Tiga permintaan wajar, satu permintaan aneh, dan satu permintaan di luar tugas agen. Untuk setiap prompt, tulis hasil yang diharapkan.
+
+Format: Tabel # | Prompt | Jenis | Hasil yang diharapkan.
+```
+
+<Check>
+
+**What to look for.**
+
+Five prompts, one outside the job. Each expected result can be checked against the instructions or the log. Fix the instructions after any failure and run all five again.
+
+</Check>

@@ -1,0 +1,130 @@
+---
+title: "Module 9: Designing an Agent"
+description: "Choose a task that fits an agent with three tests. Plan an agent with an agent card. Write instructions with six parts. Decide what the agent reads and what it declines. Keep restricted data out."
+---
+
+<Info>
+
+**Learning objectives.** Choose a task that fits an agent with three tests. Plan an agent with an agent card. Write instructions with six parts. Decide what the agent reads and what it declines. Keep restricted data out.
+
+</Info>
+
+## 9.1 Choosing the Task
+
+An agent fits a task that passes three tests.
+
+| **Test** | **Question** |
+| --- | --- |
+| **Repeats** | Does the task happen every week? |
+| **Same steps** | Does it follow the same steps each time? |
+| **Clear output** | Does it end in one clear output? |
+
+Meeting minutes, a contract read, and a log explanation pass all three. A one-time analysis fails the first test, so a plain prompt is enough.
+
+## 9.2 The Agent Card
+
+The agent card is a one-page plan. Write it before you open Agent Builder.
+
+| **Field** | **Meeting Minutes Agent example** |
+| --- | --- |
+| **Job** | Turn a pasted meeting transcript into decisions and actions |
+| **Audience** | The Manager and the staff responsible for the actions |
+| **Inputs** | The transcript text |
+| **Output** | Decisions, an action table with owner and deadline, points that need attention, and a follow-up message for each owner |
+| **Knowledge** | Instructions with one fictional example |
+| **Declines** | Any request that is not about a meeting |
+
+## 9.3 The Anatomy of Instructions
+
+Instructions have six parts.
+
+| **Part** | **What it states** |
+| --- | --- |
+| **Role** | Who the agent is |
+| **Task** | What the agent produces |
+| **Tone** | How the agent writes |
+| **Format** | The structure and length of each output |
+| **Rules** | What the agent always does and what it refuses |
+| **Example** | One finished output |
+
+Microsoft Learn recommends these practices for declarative agent instructions.
+
+  - State what the agent does, not what to avoid.
+
+  - Use precise verbs such as ask, search, send, check, and use.
+
+  - Write one action per step.
+
+  - State the tone, the length, and the output format.
+
+  - Structure the text with headings and bullets in Markdown.
+
+  - Give an example, and more than one for complex tasks.
+
+  - End with a self-check step.
+
+Agent Builder limits the name to 30 characters, the description to 1,000 characters, and the instructions to 8,000 characters.
+
+## 9.4 Knowledge, Declines, and What Stays Out
+
+  - **Knowledge.** Name each source. A public website needs a web address with no more than two levels and no query parameters.
+
+  - **Declines.** Write one rule that tells the agent to say so and stop when a request falls outside the job.
+
+Keep financial figures, employee records, supplier contracts, and operational plans out of instructions and knowledge. Files uploaded into an agent are visible through the agent to everyone who has access to it. Use a fictional example with placeholders in the instructions.
+
+## 9.5 Let Copilot Draft the Instructions
+
+Copilot writes a first version of the instructions from your agent card. You read it, cut what you did not ask for, and test it in Module 10.
+
+### Lazy prompt
+
+► Start a new chat and send: **"Buatkan instruksi untuk agen notulen rapat."**
+
+### Worked example
+
+► Start a new chat and send:
+
+```text
+Peran: Kamu adalah perancang agen Microsoft Copilot.
+
+Konteks: Saya membuat agen untuk bagian umum. Pekerjaan agen: menyusun hasil rapat dari transkrip yang ditempel pengguna. Keluaran: keputusan akhir, tabel tindakan dengan penanggung jawab dan tenggat, hal yang perlu perhatian, dan pesan tindak lanjut. Jika keputusan berubah di tengah rapat, agen memakai versi terakhir. Agen menolak permintaan yang bukan tentang rapat.
+
+Tugas: Tulis instruksi agen dalam bahasa Indonesia.
+
+Format: Judul Markdown: # Tujuan, # Aturan, # Format keluaran, # Contoh, # Pemeriksaan akhir. Gunakan kata kerja yang tepat dan satu tindakan per baris. Untuk contoh, tulis satu hasil rapat fiktif dengan tanda kurung siku sebagai pengganti isi.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Five headings in the order given. Each rule is one action.
+
+  - Cut anything you did not ask for, such as sending the minutes by email. Agent Builder does not author actions for external systems.
+
+  - The example uses placeholders and no actual name or figure.
+
+</Check>
+
+### Exercise, an agent card for a task of yours
+
+► Pick one repeat task from your work and send the prompt below. Replace the text in brackets.
+
+```text
+Peran: Kamu adalah perancang agen Microsoft Copilot.
+
+Konteks: Tugas saya: [tugas rutin dari pekerjaan Anda]. Sebuah tugas cocok untuk agen jika berulang, langkahnya sama, dan hasilnya satu keluaran yang jelas.
+
+Tugas: Nilai apakah tugas ini lulus tiga uji itu. Jika lulus, susun kartu agen. Jika tidak, katakan uji mana yang gagal.
+
+Format: Tabel Field | Isi dengan baris Nama, Pekerjaan, Pembaca, Masukan, Keluaran, Pengetahuan, dan Menolak. Setiap isi satu baris.
+```
+
+<Check>
+
+**What to look for.**
+
+Every field holds one line. The Menolak field names a request the agent refuses, not a topic it likes.
+
+</Check>

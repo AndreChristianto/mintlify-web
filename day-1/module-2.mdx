@@ -1,0 +1,209 @@
+---
+title: "Module 2: Introduction to Microsoft Copilot"
+description: "Name where Microsoft Copilot works in Microsoft 365. Tell Copilot Chat from the license-based version by what each can read. Recognize enterprise data protection. Open Copilot Chat. See four jobs that take an afternoon by hand, from a photo of receipts to an audit and a contract review. Name three limits."
+---
+
+<Info>
+
+**Learning objectives.** Name where Microsoft Copilot works in Microsoft 365. Tell Copilot Chat from the license-based version by what each can read. Recognize enterprise data protection. Open Copilot Chat. See four jobs that take an afternoon by hand, from a photo of receipts to an audit and a contract review. Name three limits.
+
+</Info>
+
+## 2.1 What Microsoft Copilot Is and Where It Works
+
+Microsoft Copilot is Microsoft's AI assistant for work, built into Microsoft 365. Before the rename it was called Microsoft 365 Copilot, and Copilot Chat was called Microsoft 365 Copilot Chat. Some screens and documents still show the older names.
+
+| **App** | **What Copilot does** |
+| --- | --- |
+| **Word** | Drafts, rewrites, and summarizes documents |
+| **Excel** | Analyzes data, generates insights, and creates formulas and visuals |
+| **PowerPoint** | Creates presentations from a prompt or existing content, summarizes presentations, and edits them |
+| **Outlook** | Drafts emails, summarizes threads, and gives coaching tips on clarity and tone |
+| **Teams** | Summarizes and transcribes meetings and captures action items |
+| **OneNote and Forms** | Drafts plans, ideas, and lists in OneNote, and drafts survey questions in Forms |
+
+## 2.2 Copilot Chat and the Microsoft Copilot License
+
+A public AI tool has no link to your Microsoft 365 account. Copilot works with the files, emails, and meetings your account can open, and what it reads depends on the license assigned to your account.
+
+| **Version** | **Answers are based on** | **What it reads** |
+| --- | --- | --- |
+| **Copilot Chat** | Web data | Work content only when you upload a file, include a file with the slash key, or use Copilot Chat inside Outlook or Teams |
+| **Microsoft Copilot (license)** | Web data and organizational data | Files, emails, and meetings through Microsoft Graph, within the permissions each person already has |
+
+**Enterprise data protection** applies when you sign in with a work account. A green shield beside the New Chat button shows that it is active. Prompts and responses carry the same contractual protections as email in Exchange and files in SharePoint, and they are not used to train the underlying foundation models.
+
+## 2.3 First Steps in Copilot Chat
+
+► Open copilot.cloud.microsoft and sign in with your work account.
+
+1.  Find the green shield beside the New Chat button.
+
+2.  Open Outlook, Teams, Word, Excel, and PowerPoint in turn and locate the Copilot entry point in each one.
+
+3.  Start a new chat for the prompts below.
+
+► Start a new chat and send: **"Apa yang bisa kamu bantu?"**
+
+A short question gets a general answer. A longer one that says who you are and what you want gets a useful one.
+
+► In the same chat, send:
+
+```text
+Saya koordinator administrasi di bagian umum sebuah perusahaan jasa. Pekerjaan saya mencakup email, notulen rapat, laporan biaya bulanan, dan pengumuman kebijakan. Berikan lima contoh pekerjaan yang bisa dibantu Copilot dalam bentuk tabel dengan kolom Pekerjaan, Contoh perintah, dan Hal yang harus saya periksa.
+```
+
+<Check>
+
+**What to look for.**
+
+  - A table with five rows and the three columns you named.
+
+  - The third column names something to check. If it is empty or generic, send: "Perjelas kolom ketiga."
+
+</Check>
+
+## 2.4 Showcase, Four Jobs in Minutes
+
+You have used AI before. This section shows what Microsoft Copilot does with a job that normally takes an afternoon. Each file below hides a problem. Copilot has to find it, calculate it, and write it up. Run the prompt, then check every finding against the file. The facts in **What to look for** are fixed. Copilot's wording is not.
+
+**All files in this section are dummy data.** With company data, mask names, figures, and contract terms first.
+
+All four jobs run in Copilot Chat with an attached file. No job asks Copilot to decide anything. It finds and drafts, and you judge.
+
+### Job 1. Six receipts in one photo
+
+A trip to Jakarta ends with a pile of receipts. Someone retypes them, adds them up, and hopes nothing is wrong.
+
+► Start a new chat, attach M2\_Struk\_Perjalanan\_Nov2026.png, and send:
+
+```text
+Gambar terlampir berisi enam struk dari perjalanan dinas ke Jakarta pada 9 sampai 11 November 2026. Batas penginapan Rp 900.000 per malam. Baca semua struk dan susun tabel klaim dengan kolom No, Tanggal, Penjual, Total tercetak, Total hitung ulang, dan Catatan. Hitung ulang total setiap struk dari rinciannya. Tandai struk yang totalnya tidak cocok, struk ganda, dan struk di luar tanggal perjalanan. Di bawah tabel, tulis total klaim yang layak diajukan dan alasan setiap pengurangan.
+```
+
+<Check>
+
+**What to look for.**
+
+  - Six receipts read from one photo.
+
+  - **Toko Alat Tulis Pelita** prints **Rp 251,000**. The items add up to **Rp 215,000**. The digits are swapped.
+
+  - **Blue Cab** receipt BC-882140 appears twice. **Parkir Bandara** is dated 14/11, three days after the trip.
+
+  - Claimable total **Rp 1,422,000** (180,000 + 92,000 + 215,000 + 935,000). The hotel is under the limit.
+
+  - Reading a photo is where Copilot misreads a digit. Compare each total with the image.
+
+</Check>
+
+► In the same chat, send: **"Tulis email singkat kepada Keuangan untuk mengajukan klaim ini, lengkap dengan alasan pengurangan."**
+
+### Job 2. 152 transactions, four kinds of problem
+
+An internal audit samples a few rows. Copilot reads every row.
+
+► Start a new chat, attach M2\_Transaksi\_Okt2026.xlsx, and send:
+
+```text
+Saya auditor internal. File terlampir berisi 152 pembelian Oktober 2026 di sheet Transaksi dan daftar vendor yang disetujui di sheet Vendor Terdaftar. Pembelian Rp 5.000.000 atau lebih wajib disetujui Manajer Bagian. Cari transaksi yang perlu ditinjau dari empat jenis. Satu, beberapa pembelian dari vendor yang sama oleh pemohon yang sama dengan jumlah tepat di bawah batas persetujuan. Dua, nomor faktur yang sama dibayar lebih dari sekali. Tiga, transaksi pada Sabtu atau Minggu. Empat, vendor yang tidak ada di daftar terdaftar. Jangan menuduh siapa pun. Tulis "perlu ditinjau". Sajikan empat tabel, satu per jenis, berisi nomor baris, tanggal, pemohon, vendor, dan jumlah. Tambahkan total jumlah per jenis dan satu kalimat ringkasan untuk Manajer Umum.
+```
+
+<Check>
+
+**What to look for.**
+
+  - **Six purchases** by Hendra from **CV Berkah Jaya**, 12 to 19 October, each between **Rp 4,700,000** and **Rp 4,950,000**, total **Rp 29,000,000**. All six were approved by a Supervisor. As one purchase, it needed a Manager.
+
+  - Invoice **INV-ST-0417** from PT Sinar Teknik, **Rp 12,350,000**, paid on 6 and 13 October.
+
+  - **Three** weekend transactions on 10, 18, and 24 October.
+
+  - **One** vendor outside the list, **Toko Graha Mandiri**, Rp 3,200,000 on 21 October.
+
+  - These are items to review, not proof. Each can have a reason. A person asks, and a person decides.
+
+</Check>
+
+► In the same chat, send: **"Tulis email klarifikasi yang netral kepada Hendra tentang enam pembelian dari CV Berkah Jaya. Jangan menyiratkan kesalahan."**
+
+### Job 3. A contract nobody read
+
+The vendor offered a fixed price and two-day delivery. The draft contract is two pages. Most people sign it.
+
+► Start a new chat, attach M2\_Perjanjian\_Pengadaan\_ATK.docx, and send:
+
+```text
+File terlampir adalah draf perjanjian pengadaan ATK dengan PT Nusa Office Supply. Tawaran awalnya menyebut harga tetap dan pengiriman dua hari. Saya belum membaca drafnya. Temukan klausul yang merugikan kami atau berbeda dari tawaran, dalam tabel dengan kolom Pasal, Isi dalam bahasa sederhana, Risiko (tinggi, sedang, rendah), dan Alasan. Lalu hitung tiga hal dan tunjukkan rumusnya. Satu, denda jika pesanan Rp 11.625.000 terlambat 6 hari, dan syaratnya. Dua, biaya yang harus kami bayar jika mengakhiri perjanjian setelah enam bulan. Tiga, tanggal terakhir pemberitahuan agar perjanjian tidak diperpanjang otomatis. Akhiri dengan tiga pertanyaan yang harus kami ajukan kepada vendor.
+```
+
+<Check>
+
+**What to look for.**
+
+  - **Pasal 4.** After 12 months the price rises **8% per year** automatically. The offer said fixed.
+
+  - **Pasal 6.** The late fee of 1% per day applies only with written notice **within 3 working days**.
+
+  - **Pasal 9.** The contract renews for 12 months unless notice is given **90 days** before the end. **Pasal 11.** Early exit costs 40% of the remaining value. **Pasal 12 and 13.** Liability is capped at 10%, and disputes go to the vendor's court.
+
+  - Calculations. The late fee is 6% of Rp 11,625,000, which is **Rp 697,500**, if notice was sent in time. Early exit costs Rp 46,500,000 / 12 × 6 × 40%, which is **Rp 9,300,000**. The last day for notice is **2 October 2027**.
+
+  - This reading helps you prepare questions. Your legal team reviews before signing.
+
+</Check>
+
+### Job 4. A rambling meeting becomes minutes, tasks, and follow-ups
+
+The transcript is unedited, with side talk, a corrected date, and a decision that changed halfway through.
+
+► Start a new chat, attach M2\_Transkrip\_Rapat\_Anggaran\_ATK.docx, and send:
+
+```text
+File terlampir adalah transkrip otomatis rapat 24 November 2026, tanpa penyuntingan. Isinya memuat obrolan di luar topik dan koreksi ucapan. Susun hasil rapat dari isi transkrip saja. Jika keputusan atau tanggal berubah di tengah rapat, pakai versi terakhir dan tulis perubahannya. Jangan masukkan obrolan di luar topik. Buat empat bagian. Satu, keputusan akhir sebagai daftar bernomor. Dua, tabel dengan kolom Tindakan, Penanggung jawab, Tenggat, dan Catatan, dengan "tidak ada penanggung jawab" bila tidak disebut. Tiga, hal yang perlu perhatian, yaitu tugas untuk orang yang tidak hadir dan tindakan tanpa pemilik. Empat, satu pesan tindak lanjut maksimal 40 kata untuk setiap penanggung jawab.
+```
+
+<Check>
+
+**What to look for.**
+
+  - **Decisions.** PT Nusa is approved. The printer budget is **Rp 28 juta**, changed from Rp 40 juta at 30:05. The announcement date is **1 December**, corrected from "Selasa depan". The lunch order is left out.
+
+  - **Actions.** Agus sends the PO by 30 November and chases the credit note. Eko compares three models by 4 December. Dewi confirms the budget in writing by 27 November. Siti sends the announcement on 1 December.
+
+  - **Needs attention.** Rina is assigned the November report but was absent. The contract check on auto-renewal has no owner, and neither does the printing survey.
+
+  - Four follow-up messages, one each for Agus, Eko, Dewi, and Siti. In Teams, the Recap tab does this for a live meeting.
+
+</Check>
+
+### Copilot inside Outlook and Teams
+
+Your instructor demonstrates these on screen. Each one works on content already in your account.
+
+| **App** | **What Copilot does** | **What it needs** |
+| --- | --- | --- |
+| **Outlook** | Select **Summarize by Copilot** at the top of an email thread to get the key points. Select the Copilot icon and **Draft with Copilot** to write a reply, then change tone and length | A Copilot license for the full set. Menu names differ between web, Windows, and Mac |
+| **Teams** | After a meeting, the **Recap** tab shows an AI summary, notes, and tasks. During a meeting you can ask Copilot what you missed | Transcription must be on. Copilot or Teams Premium license |
+
+## 2.5 Where Copilot Falls Short
+
+| **Weak spot** | **What happens** | **What you do** |
+| --- | --- | --- |
+| **Calculations** | A figure in a response is wrong or rounded without notice | Check it against the source or with an Excel formula |
+| **Current information** | Copilot Chat answers from the web and from files it can open. A regulation or price that changed yesterday can be missing | Check at the source |
+| **Accountability** | Copilot cannot approve, sign, or take responsibility for a document | The sender owns the final text |
+
+► In the same chat, send:
+
+```text
+Saya akan memakai Copilot untuk pekerjaan administrasi harian. Sebutkan tiga jenis tugas yang tidak boleh saya serahkan sepenuhnya kepadamu, dan jelaskan alasannya. Untuk setiap jenis, tulis satu kalimat alasan dan satu kalimat cara memeriksanya.
+```
+
+<Check>
+
+**What to look for.**
+
+The three points cover calculations, current information, and accountability or approval.
+
+</Check>
